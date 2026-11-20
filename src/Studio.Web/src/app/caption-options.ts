@@ -110,14 +110,14 @@ export function defaultCaptionStyle(): CaptionStyle {
   styles: [
     `
       details {
-        border: 1px solid #334155;
+        border: 1px solid #dbe3ee;
         border-radius: 10px;
         padding: 14px;
         margin: 18px 0;
       }
       summary {
         cursor: pointer;
-        font-size: 12px;
+        font-size: 14px;
         font-weight: 600;
       }
       .grid {
@@ -130,7 +130,7 @@ export function defaultCaptionStyle(): CaptionStyle {
         display: flex;
         flex-direction: column;
         gap: 6px;
-        font-size: 11px;
+        font-size: 14px;
         min-width: 0;
       }
       input,
@@ -145,9 +145,9 @@ export function defaultCaptionStyle(): CaptionStyle {
         width: auto;
       }
       p {
-        font-size: 11px;
+        font-size: 14px;
         line-height: 1.8;
-        color: #91a3ba;
+        color: #526277;
       }
     `,
   ],

@@ -135,7 +135,7 @@ export interface VideoRow {
         margin: 20px 0;
       }
       details {
-        border: 1px solid #334155;
+        border: 1px solid #dbe3ee;
         border-radius: 14px;
         padding: 18px;
       }
@@ -145,8 +145,8 @@ export interface VideoRow {
       }
       p,
       small {
-        color: #91a3ba;
-        font-size: 12px;
+        color: #526277;
+        font-size: 14px;
         line-height: 1.8;
       }
       fieldset {
@@ -163,7 +163,7 @@ export interface VideoRow {
         display: flex;
         flex-direction: column;
         gap: 7px;
-        font-size: 12px;
+        font-size: 14px;
       }
       input,
       select {
@@ -177,7 +177,7 @@ export interface VideoRow {
         flex-wrap: wrap;
         margin: 12px 0;
         padding: 12px;
-        background: #111d30;
+        background: #ffffff;
         border-radius: 10px;
       }
       .scene-action span,
@@ -190,8 +190,8 @@ export interface VideoRow {
         max-height: 200px;
       }
       a {
-        color: #22d3ee;
-        font-size: 12px;
+        color: #1d4ed8;
+        font-size: 14px;
       }
       @media (max-width: 700px) {
         .settings {

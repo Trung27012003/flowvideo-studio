@@ -278,7 +278,7 @@ const blank = (): ProfileContent => ({
       }
       .panel {
         padding: 1rem;
-        border: 1px solid #334155;
+        border: 1px solid #dbe3ee;
         border-radius: 12px;
       }
       fieldset {
@@ -325,7 +325,7 @@ const blank = (): ProfileContent => ({
         vertical-align: top;
       }
       p {
-        color: #94a3b8;
+        color: #526277;
       }
       .rows {
         max-height: 240px;
@@ -333,7 +333,7 @@ const blank = (): ProfileContent => ({
       }
       .rows > div {
         padding: 0.5rem;
-        border-bottom: 1px solid #334155;
+        border-bottom: 1px solid #dbe3ee;
       }
     `,
   ],

@@ -327,9 +327,9 @@ export function defaultDirection(): DirectionBlueprint {
       }
       .architect {
         padding: 22px;
-        border: 1px solid #315267;
+        border: 1px solid #dbe3ee;
         border-radius: 16px;
-        background: #0e1c2b;
+        background: #ffffff;
       }
       h2,
       h3 {
@@ -337,8 +337,8 @@ export function defaultDirection(): DirectionBlueprint {
       }
       p,
       small {
-        font-size: 12px;
-        color: #a6b6c8;
+        font-size: 14px;
+        color: #526277;
         line-height: 1.8;
       }
       fieldset {
@@ -356,7 +356,7 @@ export function defaultDirection(): DirectionBlueprint {
         display: flex;
         flex-direction: column;
         gap: 8px;
-        font-size: 12px;
+        font-size: 14px;
         margin: 12px 0;
       }
       input,
@@ -376,7 +376,7 @@ export function defaultDirection(): DirectionBlueprint {
         align-items: center;
       }
       article {
-        background: #152337;
+        background: #ffffff;
         padding: 16px;
         border-radius: 12px;
         margin: 14px 0;
@@ -388,18 +388,18 @@ export function defaultDirection(): DirectionBlueprint {
       }
       .review {
         margin-top: 20px;
-        border-top: 1px solid #334155;
+        border-top: 1px solid #dbe3ee;
         padding-top: 20px;
       }
       .scene-review {
-        border: 1px solid #334155;
+        border: 1px solid #dbe3ee;
       }
       header {
         justify-content: space-between;
       }
       a {
-        color: #36dcc0;
-        font-size: 12px;
+        color: #1d4ed8;
+        font-size: 14px;
       }
       @media (max-width: 750px) {
         .settings {

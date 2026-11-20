@@ -1,8 +1,8 @@
 :root {
-  color-scheme: dark;
+  color-scheme: light;
   font-family: 'Be Vietnam Pro', system-ui, sans-serif;
-  background: #0b1018;
-  color: #e5edf9;
+  background: #f7f9fc;
+  color: #172b4d;
 }
 * {
   box-sizing: border-box;
@@ -35,25 +35,25 @@ a {
   text-decoration: none;
 }
 button {
-  border: 1px solid #2b384b;
-  background: #182334;
-  color: #dbe8f9;
+  border: 1px solid #dbe3ee;
+  background: #f1f5f9;
+  color: #172b4d;
   border-radius: 8px;
   padding: 10px 14px;
 }
 input,
 select,
 textarea {
-  border: 1px solid #2a3749;
-  background: #0d1623;
-  color: #e3edfb;
+  border: 1px solid #dbe3ee;
+  background: #ffffff;
+  color: #172b4d;
   border-radius: 8px;
   padding: 11px 12px;
   min-width: 0;
 }
 input::placeholder,
 textarea::placeholder {
-  color: #73859b;
+  color: #526277;
 }
 textarea {
   resize: vertical;
@@ -61,8 +61,8 @@ textarea {
 }
 small {
   display: block;
-  color: #8192aa;
-  font-size: 11px;
+  color: #526277;
+  font-size: 14px;
 }
 h1,
 h2,
@@ -74,22 +74,22 @@ h2 {
   font-size: 15px;
 }
 h3 {
-  font-size: 12px;
+  font-size: 14px;
 }
 .primary {
-  background: #4be0c0;
-  color: #072d25;
+  background: #1d4ed8;
+  color: #ffffff;
   font-weight: 700;
-  border-color: #4be0c0;
+  border-color: #1d4ed8;
 }
 .secondary {
-  background: #1c2a3e;
+  background: #f8fafc;
 }
 .hint {
-  color: #91a3ba;
-  font-size: 11px;
+  color: #526277;
+  font-size: 14px;
   line-height: 1.9;
-  background: #101c2a;
+  background: #f1f5f9;
   border-radius: 8px;
   padding: 13px;
 }
@@ -100,4 +100,104 @@ h3 {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
+}
+
+:root {
+  --surface: #ffffff;
+  --canvas: #f7f9fc;
+  --ink: #172b4d;
+  --muted: #526277;
+  --line: #dbe3ee;
+  --brand: #1d4ed8;
+  font-size: 14px;
+  line-height: 1.6;
+}
+button,
+.download,
+.import-file {
+  min-height: 44px;
+}
+button,
+.download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  line-height: 1.45;
+}
+button:not(:disabled):hover,
+.download:hover {
+  border-color: #93b4ee;
+  background: #eff6ff;
+}
+.primary,
+.download.primary {
+  background: var(--brand);
+  color: #fff;
+  border: 1px solid var(--brand);
+  box-shadow: 0 3px 8px #1d4ed81a;
+}
+.primary:not(:disabled):hover,
+.download.primary:hover {
+  background: #1e40af;
+  border-color: #1e40af;
+  color: #fff;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
+}
+input,
+select {
+  min-height: 44px;
+}
+input[type='range'] {
+  min-height: 30px;
+  accent-color: var(--brand);
+}
+input[type='checkbox'] {
+  width: 20px;
+  height: 20px;
+  min-height: 20px;
+  accent-color: var(--brand);
+  flex-shrink: 0;
+}
+input[type='color'] {
+  min-width: 44px;
+  height: 44px;
+}
+button:disabled {
+  opacity: 0.6;
+}
+h2 {
+  font-size: 18px;
+  line-height: 1.4;
+}
+h3 {
+  font-size: 16px;
+  line-height: 1.5;
+}
+summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding: 10px 0;
+  line-height: 1.6;
+}
+label {
+  font-weight: 500;
+  line-height: 1.5;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
 }

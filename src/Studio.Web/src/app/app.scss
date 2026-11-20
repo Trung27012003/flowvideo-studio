@@ -3,12 +3,10 @@
   min-height: 100vh;
 }
 .sidebar {
-  width: 235px;
   position: fixed;
   inset: 0 auto 0 0;
-  background: #0f1825;
-  border-right: 1px solid #213044;
-  padding: 30px 18px;
+  background: #ffffff;
+  border-right: 1px solid #dbe3ee;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -18,23 +16,18 @@
   gap: 10px;
   align-items: center;
   font-size: 27px;
-  color: #4be0c0;
-  margin-bottom: 48px;
+  color: #1d4ed8;
 }
 .brand span {
   font-size: 20px;
   font-weight: 800;
-  color: #f0f6ff;
+  color: #172b4d;
 }
 .brand small {
-  font-size: 8px;
-  letter-spacing: 2.5px;
   margin-top: 6px;
 }
 .nav-label {
-  font-size: 9px;
-  color: #687f9b;
-  letter-spacing: 1.4px;
+  color: #526277;
   margin: 0 10px 12px;
 }
 .sidebar > button {
@@ -44,22 +37,21 @@
   background: transparent;
   border-color: transparent;
   padding: 15px;
-  color: #95a9c2;
+  color: #526277;
   font-size: 18px;
 }
 .sidebar > button span {
-  font-size: 12px;
   align-self: center;
 }
 .sidebar > button.active {
-  background: #123331;
-  border-color: #20534b;
-  color: #5aebcc;
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1d4ed8;
 }
 .local {
   margin-top: auto;
-  color: #d1dfed;
-  font-size: 11px;
+  color: #526277;
+  font-size: 14px;
   padding: 18px 10px;
 }
 .local small {
@@ -70,28 +62,26 @@
   display: inline-block;
   width: 6px;
   height: 6px;
-  background: #4be0c0;
+  background: #1d4ed8;
   border-radius: 50%;
   margin-right: 6px;
 }
 .workspace {
-  margin-left: 235px;
   flex: 1;
   min-width: 0;
 }
 header {
   height: 78px;
-  border-bottom: 1px solid #213044;
+  border-bottom: 1px solid #dbe3ee;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 36px;
-  color: #8192aa;
-  font-size: 11px;
+  color: #526277;
 }
 header b {
   font-weight: 400;
-  color: #c8d6e7;
+  color: #526277;
 }
 .header-right {
   display: flex;
@@ -99,59 +89,46 @@ header b {
   align-items: center;
 }
 .pill {
-  font-size: 10px;
-  color: #58e4c8;
-  background: #12312e;
+  color: #1d4ed8;
+  background: #eff6ff;
   padding: 7px 10px;
   border-radius: 5px;
 }
 header select {
   max-width: 260px;
-  font-size: 11px;
 }
 main {
-  padding: 36px;
   max-width: 1550px;
   margin: auto;
 }
 .eyebrow {
-  font-size: 9px;
-  letter-spacing: 2px;
-  color: #58d9c0;
-  margin: 10px 0 14px;
+  color: #1d4ed8;
 }
 h1 {
-  font-size: 29px;
   font-weight: 600;
-  letter-spacing: -1px;
   margin-bottom: 12px;
 }
 .intro {
-  font-size: 12px;
-  color: #869bb5;
+  color: #526277;
   line-height: 1.8;
-  margin-bottom: 28px;
 }
 .project-bar {
   display: flex;
-  gap: 10px;
   margin-bottom: 24px;
 }
 .project-bar input {
   width: 260px;
-  font-size: 12px;
+  font-size: 14px;
 }
 .project-bar button {
-  font-size: 12px;
+  font-size: 14px;
 }
 .studio-grid {
   display: grid;
-  grid-template-columns: 310px 1fr;
-  gap: 22px;
 }
 .panel {
-  background: #111c2a;
-  border: 1px solid #253447;
+  background: #ffffff;
+  border: 1px solid #dbe3ee;
   border-radius: 13px;
   padding: 23px;
 }
@@ -166,21 +143,17 @@ h1 {
   margin: 0;
 }
 .panel-title > span {
-  font-size: 10px;
-  color: #7f97b2;
+  font-size: 14px;
+  color: #526277;
 }
 .settings label {
-  font-size: 11px;
-  color: #b3c3d8;
+  color: #526277;
   display: flex;
   flex-direction: column;
-  gap: 9px;
-  margin-bottom: 20px;
 }
 .settings select,
 .settings input {
   width: 100%;
-  font-size: 11px;
 }
 .settings .hint {
   margin: 4px 0 20px;
@@ -190,27 +163,18 @@ h1 {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  border: 1px dashed #3a5a6a;
-  background: #12232d;
   border-radius: 9px;
-  padding: 25px 12px;
   cursor: pointer;
   gap: 10px;
   text-align: center;
 }
-.upload input {
-  display: none;
-}
 .upload b {
-  color: #68e1cb;
-  font-size: 12px;
+  color: #1d4ed8;
 }
 .upload span {
-  color: #7893ac;
-  font-size: 10px;
+  color: #526277;
 }
 .asset-list {
-  max-height: 300px;
   overflow: auto;
   padding-top: 14px;
 }
@@ -221,9 +185,9 @@ h1 {
   gap: 12px;
   margin: 9px 0;
   text-align: left;
-  background: #152131;
-  border-color: #243447;
-  font-size: 12px;
+  background: #ffffff;
+  border-color: #dbe3ee;
+  font-size: 14px;
 }
 .asset > span:nth-child(2) {
   overflow-wrap: anywhere;
@@ -232,29 +196,29 @@ h1 {
   margin-top: 5px;
 }
 .asset.chosen {
-  border-color: #3c9c8b;
-  background: #15302f;
+  border-color: #3b82f6;
+  background: #eff6ff;
 }
 .file-icon {
   font-size: 22px;
-  color: #7bb8cc;
-  background: #203549;
+  color: #1d4ed8;
+  background: #eff6ff;
   padding: 8px 12px;
   border-radius: 7px;
 }
 .check {
   margin-left: auto;
-  color: #69dec6;
+  color: #1d4ed8;
 }
 .small-empty {
   text-align: center;
-  color: #8298b1;
-  font-size: 12px;
+  color: #526277;
+  font-size: 14px;
   line-height: 1.9;
   padding: 35px 15px;
 }
 .sequence {
-  border-top: 1px solid #283749;
+  border-top: 1px solid #dbe3ee;
   margin-top: 20px;
   padding-top: 18px;
 }
@@ -263,14 +227,11 @@ h1 {
   align-items: center;
   gap: 6px;
   margin: 8px 0;
-  font-size: 11px;
+  font-size: 14px;
 }
 .sequence span {
   flex: 1;
   overflow-wrap: anywhere;
-}
-.sequence button {
-  padding: 3px 9px;
 }
 .queue {
   margin-top: 24px;
@@ -278,31 +239,26 @@ h1 {
 .job {
   display: flex;
   align-items: center;
-  gap: 14px;
   padding: 15px 0;
-  border-top: 1px solid #253447;
+  border-top: 1px solid #dbe3ee;
 }
 .status {
-  font-size: 10px;
+  font-size: 14px;
   white-space: nowrap;
-  color: #dfbf76;
-  background: #322d21;
+  color: #92400e;
+  background: #fffbeb;
   padding: 7px 10px;
   border-radius: 5px;
 }
 .status.done {
-  color: #68e2bf;
-  background: #18382e;
+  color: #047857;
+  background: #ecfdf5;
 }
 .status.failed {
-  color: #f0a5aa;
-  background: #3e232c;
-}
-.job-detail {
-  flex: 1;
+  color: #be123c;
+  background: #fff1f2;
 }
 .job-detail b {
-  font-size: 11px;
   font-weight: 500;
 }
 .job-detail small {
@@ -310,10 +266,10 @@ h1 {
 }
 .job button,
 .download {
-  font-size: 10px;
+  font-size: 14px;
 }
 .download {
-  color: #6ce4cd;
+  color: #1d4ed8;
 }
 .preview {
   margin-top: 24px;
@@ -327,32 +283,27 @@ h1 {
 }
 .alert {
   padding: 14px 18px;
-  border: 1px solid #28655b;
-  background: #12342d;
+  border: 1px solid #a7f3d0;
+  background: #ecfdf5;
   border-radius: 8px;
-  font-size: 12px;
+  font-size: 14px;
   margin: 16px 0;
 }
 .error {
-  border-color: #7b3640;
-  background: #3b2029;
-  color: #ffb6bd;
+  border-color: #fecdd3;
+  background: #fff1f2;
+  color: #be123c;
 }
 .empty {
   text-align: center;
-  padding: 90px 20px;
-  background: #111c2a;
-  border: 1px dashed #30445e;
+  border: 1px dashed #dbe3ee;
   border-radius: 15px;
 }
 .empty > div {
-  font-size: 55px;
-  color: #5de5c6;
-  margin-bottom: 20px;
+  color: #1d4ed8;
 }
 .empty p {
-  color: #849ab4;
-  font-size: 12px;
+  color: #526277;
 }
 .library {
   display: grid;
@@ -361,8 +312,8 @@ h1 {
   margin-top: 22px;
 }
 .library-card {
-  background: #172435;
-  border: 1px solid #2b3d51;
+  background: #ffffff;
+  border: 1px solid #dbe3ee;
   border-radius: 8px;
   overflow: hidden;
   padding-bottom: 15px;
@@ -376,7 +327,7 @@ h1 {
 .library-card small {
   display: block;
   margin: 12px 14px 0;
-  font-size: 11px;
+  font-size: 14px;
   overflow-wrap: anywhere;
 }
 .media-symbol {
@@ -384,8 +335,8 @@ h1 {
   display: grid;
   place-items: center;
   font-size: 38px;
-  color: #67d9c4;
-  background: #122630;
+  color: #1d4ed8;
+  background: #ffffff;
 }
 .script-grid {
   display: grid;
@@ -393,14 +344,14 @@ h1 {
   gap: 24px;
 }
 .script-grid p {
-  font-size: 12px;
-  color: #94a7bf;
+  font-size: 14px;
+  color: #526277;
   line-height: 1.9;
 }
 .script-grid textarea {
   width: 100%;
   min-height: 240px;
-  font-size: 12px;
+  font-size: 14px;
   margin: 10px 0 18px;
 }
 .script-grid .script-output {
@@ -412,7 +363,7 @@ h1 {
 .roadmap p {
   font-size: 13px;
   line-height: 2;
-  color: #9bb0c9;
+  color: #526277;
 }
 .roadmap h2 {
   margin-top: 25px;
@@ -421,9 +372,9 @@ footer {
   display: flex;
   justify-content: space-between;
   padding: 30px 36px;
-  font-size: 9px;
+  font-size: 14px;
   letter-spacing: 1.7px;
-  color: #59708b;
+  color: #526277;
 }
 footer span {
   letter-spacing: 0;
@@ -461,13 +412,7 @@ footer span {
   }
 }
 @media (max-width: 650px) {
-  .sidebar {
-    width: 60px;
-    padding: 18px 6px;
-  }
   .brand {
-    font-size: 28px;
-    justify-content: center;
     margin-bottom: 28px;
   }
   .brand span,
@@ -477,53 +422,30 @@ footer span {
     display: none;
   }
   .sidebar > button {
-    padding: 14px;
     justify-content: center;
-  }
-  .workspace {
-    margin-left: 60px;
-  }
-  header {
-    padding: 0 14px;
   }
   header > span,
   .pill {
     display: none;
   }
-  .header-right {
-    width: 100%;
-  }
   header select {
     width: 100%;
     max-width: none;
   }
-  main {
-    padding: 20px 14px;
-  }
   h1 {
-    font-size: 23px;
     line-height: 1.5;
   }
   .project-bar input {
     width: 100%;
   }
-  .project-bar button {
-    white-space: nowrap;
-  }
   .panel {
     padding: 16px;
-  }
-  .settings {
-    display: block;
   }
   .job {
     flex-wrap: wrap;
   }
   .job-detail {
     min-width: 130px;
-  }
-  .panel-title > span {
-    font-size: 9px;
   }
   footer span {
     display: none;
@@ -534,24 +456,23 @@ footer span {
   flex-wrap: wrap;
 }
 .trim-field {
-  font-size: 9px;
-  color: #91a3ba;
+  font-size: 14px;
+  color: #526277;
   display: flex;
   flex-direction: column;
-  gap: 4px;
 }
 .trim-field input {
   width: 86px;
   padding: 6px;
-  font-size: 11px;
+  font-size: 14px;
 }
 
 .field {
   display: flex;
   flex-direction: column;
   gap: 9px;
-  color: #b3c3d8;
-  font-size: 11px;
+  color: #526277;
+  font-size: 14px;
   margin-bottom: 18px;
 }
 .field input,
@@ -592,15 +513,11 @@ footer span {
   gap: 20px;
   flex-wrap: wrap;
 }
-
-.project-bar {
-  flex-wrap: wrap;
-}
 .import-file {
-  border: 1px solid #2b384b;
+  border: 1px solid #dbe3ee;
   border-radius: 8px;
   padding: 10px 14px;
-  font-size: 12px;
+  font-size: 14px;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -620,8 +537,8 @@ footer span {
   margin-top: 20px;
 }
 .library-tools label {
-  font-size: 11px;
-  color: #9fb3ca;
+  font-size: 14px;
+  color: #526277;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -629,11 +546,11 @@ footer span {
   min-width: 150px;
 }
 .library-tools span {
-  font-size: 11px;
-  color: #8fa5be;
+  font-size: 14px;
+  color: #526277;
 }
 .library-tools button {
-  font-size: 11px;
+  font-size: 14px;
 }
 .media-preview {
   display: block;
@@ -649,9 +566,9 @@ footer span {
 .media-dialog {
   width: min(900px, 94vw);
   max-height: 90vh;
-  border: 1px solid #344c65;
-  background: #111c2a;
-  color: #e5edf9;
+  border: 1px solid #dbe3ee;
+  background: #ffffff;
+  color: #172b4d;
   border-radius: 14px;
   padding: 24px;
   overflow: auto;
@@ -685,20 +602,20 @@ footer span {
   overflow-wrap: anywhere;
   max-height: 55vh;
   overflow: auto;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.8;
 }
 .media-dialog .hint {
   margin: 18px 0;
 }
 .media-dialog .download {
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .batch-tools {
   margin: 1rem 0;
   padding: 1rem;
-  border: 1px solid #334155;
+  border: 1px solid #dbe3ee;
   border-radius: 12px;
 }
 .batch-tools summary {
@@ -728,10 +645,10 @@ dd {
 .subtitle-report {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.8;
   padding: 14px;
-  border: 1px solid #334155;
+  border: 1px solid #dbe3ee;
   border-radius: 10px;
 }
 
@@ -749,17 +666,17 @@ dd {
   gap: 10px;
   flex-wrap: wrap;
   padding: 14px 0;
-  border-bottom: 1px solid #334155;
+  border-bottom: 1px solid #dbe3ee;
 }
 .saved-row button,
 .saved-row a {
-  font-size: 11px;
+  font-size: 14px;
 }
 .saved-row label {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  font-size: 11px;
+  font-size: 14px;
   min-width: 0;
 }
 .saved-row input {
@@ -770,13 +687,13 @@ dd {
   flex-wrap: wrap;
   gap: 14px;
   margin: 18px 0;
-  font-size: 12px;
-  color: #91a3ba;
+  font-size: 14px;
+  color: #526277;
 }
 .timeline-table {
   max-height: 400px;
   overflow: auto;
-  font-size: 12px;
+  font-size: 14px;
   margin: 16px 0;
 }
 .timeline-table table {
@@ -786,7 +703,7 @@ dd {
 .timeline-table th,
 .timeline-table td {
   padding: 10px;
-  border: 1px solid #334155;
+  border: 1px solid #dbe3ee;
   text-align: left;
   overflow-wrap: anywhere;
   white-space: pre-wrap;
@@ -801,5 +718,5 @@ dd {
   margin-bottom: 16px;
 }
 .delivery-panel button {
-  font-size: 12px;
+  font-size: 14px;
 }

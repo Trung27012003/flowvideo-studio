@@ -109,10 +109,19 @@ async function waitForJobs(page, project, predicate) {
     page.on("pageerror", (error) => errors.push(error.message));
     await page.goto("http://127.0.0.1:5099");
     await page
+      .getByRole("button", { name: "Bắt đầu tạo video", exact: true })
+      .click();
+    assert.equal(
+      await page
+        .getByRole("textbox", { name: "Tên dự án mới" })
+        .evaluate((e) => e === document.activeElement),
+      true,
+    );
+    await page
       .getByRole("textbox", { name: "Tên dự án mới" })
       .fill("Browser smoke");
     await page.getByRole("button", { name: "＋ Tạo dự án" }).click();
-    await page.getByRole("heading", { name: "Thiết lập video" }).waitFor();
+    await page.getByRole("heading", { name: "2. Chỉnh video" }).waitFor();
     await page.waitForFunction(
       () => !document.querySelector("input[type=file][multiple]")?.disabled,
     );
@@ -133,7 +142,7 @@ async function waitForJobs(page, project, predicate) {
     const renderRequest = page.waitForRequest(
       (r) => r.method() === "POST" && r.url().endsWith("/renders"),
     );
-    await page.getByRole("button", { name: "▷ Tạo & chạy video" }).click();
+    await page.getByRole("button", { name: "Tạo video ngay" }).click();
     const body = (await renderRequest).postDataJSON();
     assert.equal(body.cuts[0].start, 0.5);
     assert.equal(body.cuts[0].end, 1.5);
@@ -150,12 +159,13 @@ async function waitForJobs(page, project, predicate) {
     assert(Math.abs(duration - 1) < 0.15, duration);
     await page.getByRole("button", { name: "Đóng ×" }).click();
     await page.getByLabel("Chế độ dựng").selectOption("loop");
-    await page.getByLabel("Giới hạn (giây)").fill("600");
+    await page.getByLabel("Dài tối đa (giây)").fill("600");
+    await page.locator(".extra-settings>summary").click();
     await page.getByLabel("Phụ đề SRT").selectOption({ label: "sample.srt" });
-    await page.getByRole("button", { name: "▷ Tạo & chạy video" }).click();
+    await page.getByRole("button", { name: "Tạo video ngay" }).click();
     await page.getByRole("button", { name: "Hủy", exact: true }).click();
     await page.locator(".status").filter({ hasText: "Đã hủy" }).waitFor();
-    await page.getByRole("button", { name: /Thư viện media/ }).click();
+    await page.getByRole("button", { name: /Ảnh và video/ }).click();
     await page.getByRole("link", { name: /sample.mp4/ }).waitFor();
     await page.getByLabel("Tìm tài nguyên").fill("sample");
     await page.getByLabel("Loại tài nguyên").selectOption("video");
@@ -220,7 +230,7 @@ async function waitForJobs(page, project, predicate) {
     );
     await page.keyboard.press("Escape");
 
-    await page.getByRole("button", { name: /Kịch bản AI/ }).click();
+    await page.getByRole("button", { name: /Viết kịch bản/ }).click();
     assert.equal(
       await page.getByRole("button", { name: "✧ Viết kịch bản" }).isDisabled(),
       true,
@@ -262,7 +272,7 @@ async function waitForJobs(page, project, predicate) {
     ).text();
     assert(savedText.includes("Nội dung đã sửa"));
     await page
-      .getByRole("button", { name: "Thư viện media", exact: true })
+      .getByRole("button", { name: "Ảnh và video", exact: true })
       .click();
     await page.getByLabel("Tìm tài nguyên").fill("PHU DE DA SUA");
     await page.waitForFunction(
@@ -280,7 +290,7 @@ async function waitForJobs(page, project, predicate) {
       path: path.join(root, "test-results/voice.png"),
       fullPage: true,
     });
-    await page.getByRole("button", { name: /Kịch bản AI/ }).click();
+    await page.getByRole("button", { name: /Viết kịch bản/ }).click();
     const scriptText = "Mở đầu câu chuyện.\n\nKết thúc câu chuyện.";
     await page
       .getByRole("textbox", { name: "Kịch bản", exact: true })
@@ -293,7 +303,7 @@ async function waitForJobs(page, project, predicate) {
       .filter({ hasText: "Đã lưu kịch bản và storyboard" })
       .waitFor();
     await page.reload();
-    await page.getByRole("button", { name: /Kịch bản AI/ }).click();
+    await page.getByRole("button", { name: /Viết kịch bản/ }).click();
     await page.waitForFunction(() =>
       document
         .querySelector(".script-output")
@@ -443,7 +453,7 @@ async function waitForJobs(page, project, predicate) {
     assert(renderedSrt.includes("Mở đầu câu chuyện."));
     assert(renderedSrt.includes("Kết thúc câu chuyện."));
     await page
-      .getByRole("button", { name: /Storyboard/, exact: false })
+      .getByRole("button", { name: /Sắp xếp cảnh/, exact: false })
       .click();
     await page
       .getByRole("button", { name: "Đưa cảnh storyboard xuống" })
@@ -457,7 +467,7 @@ async function waitForJobs(page, project, predicate) {
       .filter({ hasText: "Đã lưu kịch bản và storyboard" })
       .waitFor();
     await page.reload();
-    await page.getByRole("button", { name: /Storyboard/ }).click();
+    await page.getByRole("button", { name: /Sắp xếp cảnh/ }).click();
     await page.getByRole("textbox", { name: "Lời của cảnh" }).nth(0).waitFor();
     assert.equal(
       await page
@@ -553,7 +563,9 @@ async function waitForJobs(page, project, predicate) {
       },
     );
     await page.reload();
-    await page.getByRole("button", { name: "Storyboard", exact: true }).click();
+    await page
+      .getByRole("button", { name: "Sắp xếp cảnh", exact: true })
+      .click();
     await page
       .getByRole("textbox", { name: "Ghi chú hình ảnh / prompt" })
       .nth(0)
@@ -605,14 +617,16 @@ async function waitForJobs(page, project, predicate) {
       )
     ).json();
     assert.equal(imageDocument.document.scenes[0].assetId, uiImage.id);
-    await page.getByRole("button", { name: "Storyboard", exact: true }).click();
+    await page
+      .getByRole("button", { name: "Sắp xếp cảnh", exact: true })
+      .click();
     await page.evaluate(() => scrollTo(0, 0));
     await page.screenshot({
       path: path.join(root, "test-results/storyboard.png"),
       fullPage: true,
     });
     await page
-      .getByRole("button", { name: "Thư viện media", exact: true })
+      .getByRole("button", { name: "Ảnh và video", exact: true })
       .click();
     await page.getByLabel("Loại tài nguyên").selectOption("image");
     await page
@@ -622,7 +636,9 @@ async function waitForJobs(page, project, predicate) {
       () => document.querySelector("dialog img")?.naturalWidth > 0,
     );
     await page.keyboard.press("Escape");
-    await page.getByRole("button", { name: "Storyboard", exact: true }).click();
+    await page
+      .getByRole("button", { name: "Sắp xếp cảnh", exact: true })
+      .click();
     const downloading = page.waitForEvent("download");
     await page
       .getByRole("button", { name: "Xuất storyboard JSON", exact: true })
@@ -638,6 +654,8 @@ async function waitForJobs(page, project, predicate) {
     const originalProject = await page
       .getByRole("combobox", { name: "Chọn dự án", exact: true })
       .inputValue();
+    if (!(await page.locator(".project-switcher").evaluate((e) => e.open)))
+      await page.locator(".project-switcher>summary").click();
     await page
       .getByLabel("Nhập storyboard JSON", { exact: true })
       .setInputFiles(downloadedPath);
@@ -673,6 +691,7 @@ async function waitForJobs(page, project, predicate) {
       0,
     );
     // v0.7: exercise offline creator tools against persisted projects and real files.
+    await page.locator(".project-management>summary").click();
     await page.getByLabel("Tên dự án hiện tại").fill("Batch 30 features");
     await page
       .getByRole("button", { name: "Đổi tên dự án", exact: true })
@@ -752,7 +771,7 @@ async function waitForJobs(page, project, predicate) {
       assert((await download).suggestedFilename().endsWith(extension));
     }
     await page
-      .getByRole("button", { name: "Thư viện media", exact: true })
+      .getByRole("button", { name: "Ảnh và video", exact: true })
       .click();
     await page.waitForFunction(
       () => !document.querySelector("input[type=file][multiple]")?.disabled,
@@ -795,7 +814,9 @@ async function waitForJobs(page, project, predicate) {
     let csv = page.waitForEvent("download");
     await page.getByRole("button", { name: "Xuất danh mục CSV" }).click();
     assert((await csv).suggestedFilename().endsWith(".csv"));
-    await page.getByRole("button", { name: "Storyboard", exact: true }).click();
+    await page
+      .getByRole("button", { name: "Sắp xếp cảnh", exact: true })
+      .click();
     await board.getByRole("button", { name: "Điền tư liệu còn thiếu" }).click();
     await page.waitForFunction(() =>
       Array.from(
@@ -807,6 +828,8 @@ async function waitForJobs(page, project, predicate) {
     await board.getByLabel("Cách vừa khung storyboard").selectOption("cover");
     await board.getByLabel("Fade đầu/cuối storyboard (s)").fill("0.2");
     await board.getByLabel("Hạ nhạc khi có giọng storyboard").check();
+    if (!(await page.locator(".project-management").evaluate((e) => e.open)))
+      await page.locator(".project-management>summary").click();
     await page
       .getByRole("button", { name: "Nhân bản dự án kèm media", exact: true })
       .click();
@@ -885,13 +908,15 @@ async function waitForJobs(page, project, predicate) {
       .getByRole("button", { name: "Xuất WebVTT", exact: true })
       .click();
     assert((await vtt).suggestedFilename().endsWith(".vtt"));
-    await page.getByRole("button", { name: "Storyboard", exact: true }).click();
+    await page
+      .getByRole("button", { name: "Sắp xếp cảnh", exact: true })
+      .click();
     console.log(
       "PASS v0.7 browser: rename, history, bulk scene tools, split, text/CSV/ZIP/VTT downloads, metadata, media rename, independent project clone, fit/fade/duck persistence, SRT transformations",
     );
     // v0.8 production tools: real media derivatives, all effect settings and render exports.
     await page
-      .getByRole("button", { name: "Thư viện media", exact: true })
+      .getByRole("button", { name: "Ảnh và video", exact: true })
       .click();
     const mux = path.join(temp, "v08-source.mp4");
     execFileSync("ffmpeg", [
@@ -957,7 +982,9 @@ async function waitForJobs(page, project, predicate) {
     await dialog
       .getByRole("button", { name: "Đóng xem trước tài nguyên", exact: true })
       .click();
-    await page.getByRole("button", { name: "Storyboard", exact: true }).click();
+    await page
+      .getByRole("button", { name: "Sắp xếp cảnh", exact: true })
+      .click();
     await board.locator("app-render-options summary").click();
     for (const [label, value] of [
       ["Độ sáng", "0.15"],
@@ -1007,7 +1034,7 @@ async function waitForJobs(page, project, predicate) {
       .getByRole("button", { name: "Lưu & dựng storyboard", exact: true })
       .click();
     await page
-      .getByRole("heading", { name: "Hàng đợi render", exact: true })
+      .getByRole("heading", { name: "3. Video của bạn", exact: true })
       .waitFor();
     await page
       .getByRole("link", { name: "Tải MP4 ↓", exact: true })
@@ -1098,7 +1125,9 @@ async function waitForJobs(page, project, predicate) {
     await page.waitForFunction(() =>
       document.querySelector(".srt-content").value.includes("00:00:01,500"),
     );
-    await page.getByRole("button", { name: "Storyboard", exact: true }).click();
+    await page
+      .getByRole("button", { name: "Sắp xếp cảnh", exact: true })
+      .click();
     await board.locator("app-render-options summary").click();
     assert.equal(
       await board
@@ -1358,7 +1387,7 @@ async function waitForJobs(page, project, predicate) {
       .getByRole("button", { name: "Dựng cả dọc và ngang", exact: true })
       .click();
     await page
-      .getByRole("heading", { name: "Hàng đợi render", exact: true })
+      .getByRole("heading", { name: "3. Video của bạn", exact: true })
       .waitFor();
     await page.getByLabel("Lọc trạng thái render").selectOption("all");
     await waitForJobs(
@@ -1460,7 +1489,9 @@ async function waitForJobs(page, project, predicate) {
     await page.waitForFunction(
       () => document.querySelectorAll(".timeline-table tbody tr").length === 2,
     );
-    await page.getByRole("button", { name: "Storyboard", exact: true }).click();
+    await page
+      .getByRole("button", { name: "Sắp xếp cảnh", exact: true })
+      .click();
     await workflow.locator("summary").click();
     await board
       .getByText("Chọn nhiều cảnh & thời lượng theo lời", { exact: true })
@@ -1540,7 +1571,7 @@ async function waitForJobs(page, project, predicate) {
       .getByRole("button", { name: "Lưu & dựng storyboard", exact: true })
       .click();
     await page
-      .getByRole("heading", { name: "Hàng đợi render", exact: true })
+      .getByRole("heading", { name: "3. Video của bạn", exact: true })
       .waitFor();
     await waitForJobs(page, clonedProject, (jobs) =>
       jobs.some(
@@ -1588,7 +1619,7 @@ async function waitForJobs(page, project, predicate) {
     assert.equal(styledCues.length, 1);
     assert.equal(styledCues[0].start, 1000);
     await page
-      .getByRole("button", { name: "Thư viện media", exact: true })
+      .getByRole("button", { name: "Ảnh và video", exact: true })
       .click();
     await page
       .getByRole("button", { name: "Xem trước Clip độc lập.mp4", exact: true })
@@ -1860,7 +1891,7 @@ async function waitForJobs(page, project, predicate) {
       .getByRole("button", { name: "Lưu & dựng storyboard", exact: true })
       .click();
     await page
-      .getByRole("heading", { name: "Hàng đợi render", exact: true })
+      .getByRole("heading", { name: "3. Video của bạn", exact: true })
       .waitFor();
     const audioJobs = await waitForJobs(page, clonedProject, (jobs) =>
       jobs.some(
@@ -2038,7 +2069,9 @@ async function waitForJobs(page, project, predicate) {
     await page.waitForFunction(
       () => document.querySelectorAll(".timeline-table tbody tr").length === 3,
     );
-    await page.getByRole("button", { name: "Storyboard", exact: true }).click();
+    await page
+      .getByRole("button", { name: "Sắp xếp cảnh", exact: true })
+      .click();
     await board.locator("app-audio-options summary").click();
     assert.equal(
       await board
@@ -2232,7 +2265,9 @@ async function waitForJobs(page, project, predicate) {
     await page
       .getByLabel("Chọn dự án", { exact: true })
       .selectOption(productionProject);
-    await page.getByRole("button", { name: "Storyboard", exact: true }).click();
+    await page
+      .getByRole("button", { name: "Sắp xếp cảnh", exact: true })
+      .click();
     await board.getByLabel("Tên cảnh", { exact: true }).first().waitFor();
     await page.waitForFunction(
       () =>
@@ -2332,7 +2367,9 @@ async function waitForJobs(page, project, predicate) {
       return v && v.duration > 1 && v.duration < 1.3;
     });
     await page.getByRole("button", { name: "Đóng ×", exact: true }).click();
-    await page.getByRole("button", { name: "Storyboard", exact: true }).click();
+    await page
+      .getByRole("button", { name: "Sắp xếp cảnh", exact: true })
+      .click();
     await productionPanel.locator("summary").first().click();
     await productionPanel
       .getByRole("button", { name: "Mở kết quả vào bản nháp", exact: true })
@@ -2370,10 +2407,10 @@ async function waitForJobs(page, project, predicate) {
       fullPage: true,
     });
     // Real loop exports from UI; color/frame behavior is checked in LoopTests.
-    await page.getByRole("button", { name: /Studio & render/ }).click();
+    await page.getByRole("button", { name: "Tạo video", exact: true }).click();
     await page.getByRole("button", { name: /flow-source.mp4/ }).click();
     await page.getByLabel("Chế độ dựng").selectOption("loop");
-    await page.getByLabel("Giới hạn (giây)").fill("3");
+    await page.getByLabel("Dài tối đa (giây)").fill("3");
     await page
       .getByLabel("Độ phân giải", { exact: true })
       .selectOption({ label: "720p" });
@@ -2396,7 +2433,7 @@ async function waitForJobs(page, project, predicate) {
         (r) => r.method() === "POST" && r.url().endsWith("/renders"),
       );
       await page
-        .getByRole("button", { name: "▷ Tạo & chạy video", exact: true })
+        .getByRole("button", { name: "Tạo video ngay", exact: true })
         .click();
       const payload = (await loopRequest).postDataJSON();
       assert.equal(payload.loop.style, style);
@@ -2426,14 +2463,16 @@ async function waitForJobs(page, project, predicate) {
       path: path.join(root, "test-results/loop.png"),
       fullPage: true,
     });
-    await page.getByRole("button", { name: "Storyboard", exact: true }).click();
+    await page
+      .getByRole("button", { name: "Sắp xếp cảnh", exact: true })
+      .click();
     console.log(
       "PASS v0.13 browser: real offline production plan/start/render/preview/snapshot/apply/cancel; draft isolation and real reverse/pingpong/crossfade UI exports",
     );
 
     // Offline import/review/apply and QA use the real backend. AI queue UI alone is mocked below.
     await page
-      .getByRole("button", { name: "Kịch bản AI", exact: true })
+      .getByRole("button", { name: "Viết kịch bản", exact: true })
       .click();
     const architect = page.locator("app-story-architect");
     const blueprint = {
@@ -2727,7 +2766,7 @@ async function waitForJobs(page, project, predicate) {
     });
     await page.reload();
     await page
-      .getByRole("button", { name: "Kịch bản AI", exact: true })
+      .getByRole("button", { name: "Viết kịch bản", exact: true })
       .click();
 
     await architect.getByLabel("Số cảnh AI", { exact: true }).fill("2");
@@ -2761,7 +2800,9 @@ async function waitForJobs(page, project, predicate) {
       .getByRole("button", { name: "Hủy phân cảnh chưa gửi", exact: true })
       .click();
     await architect.getByText("Đã hủy", { exact: true }).waitFor();
-    await page.getByRole("button", { name: "Storyboard", exact: true }).click();
+    await page
+      .getByRole("button", { name: "Sắp xếp cảnh", exact: true })
+      .click();
     console.log(
       "PASS v0.14 browser: real offline proposal import/review/reorder/save/export/apply with direction metadata and draft isolation; real render plus automatic/manual QA/report download; AI planner enqueue/cancel UI mocked",
     );
@@ -2773,6 +2814,8 @@ async function waitForJobs(page, project, predicate) {
       productionProject,
       waitForJobs,
     );
+
+    await require("./usability-browser.cjs")(page, root);
 
     await page.evaluate(() => scrollTo(0, 0));
     await page.screenshot({
@@ -2787,7 +2830,7 @@ async function waitForJobs(page, project, predicate) {
       false,
       "Storyboard mobile overflow",
     );
-    await page.getByRole("button", { name: /Studio & render/ }).click();
+    await page.getByRole("button", { name: "Tạo video", exact: true }).click();
     await page.setViewportSize({ width: 390, height: 844 });
     assert.equal(
       await page.evaluate(

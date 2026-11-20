@@ -201,8 +201,8 @@ export interface ProductionView {
         margin: 20px 0;
       }
       details.production {
-        border: 1px solid #285e56;
-        background: #0d1c25;
+        border: 1px solid #bfdbfe;
+        background: #ffffff;
         border-radius: 14px;
         padding: 18px;
       }
@@ -212,8 +212,8 @@ export interface ProductionView {
       }
       p,
       small {
-        font-size: 12px;
-        color: #a0b4c4;
+        font-size: 14px;
+        color: #526277;
         line-height: 1.8;
       }
       fieldset {
@@ -231,7 +231,7 @@ export interface ProductionView {
         display: flex;
         flex-direction: column;
         gap: 8px;
-        font-size: 12px;
+        font-size: 14px;
       }
       input,
       select {
@@ -253,12 +253,12 @@ export interface ProductionView {
         align-items: center;
       }
       .steps small {
-        border: 1px solid #334155;
+        border: 1px solid #dbe3ee;
         border-radius: 8px;
         padding: 5px;
       }
       article {
-        background: #111d30;
+        background: #ffffff;
         border-radius: 12px;
         padding: 16px;
         margin: 16px 0;
@@ -268,11 +268,11 @@ export interface ProductionView {
       }
       .estimate {
         padding: 12px;
-        border: 1px solid #285e56;
+        border: 1px solid #bfdbfe;
       }
       a {
-        color: #36dcc0;
-        font-size: 12px;
+        color: #1d4ed8;
+        font-size: 14px;
       }
       h3 {
         margin-top: 20px;

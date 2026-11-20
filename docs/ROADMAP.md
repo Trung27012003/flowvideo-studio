@@ -173,3 +173,11 @@ Thời gian là dự trù cho một dev làm tập trung, cần điều chỉnh 
 - [x] Đơn giá tự nhập, cap/quote/reservation, cache miễn phí, batch nguyên tử, unknown/reprice/reconcile và xuất sổ JSON.
 - [x] [Hướng dẫn và giới hạn cụ thể](CREATIVE-STUDIO.md).
 - [ ] Consistency ảnh/LoRA, nhiều logo/lớp hình, canvas realtime, transition riêng từng boundary, lịch backup, hóa đơn tự động.
+
+## V0.16 — giao diện dễ bắt đầu
+
+- [x] Nền sáng đồng bộ, tăng cỡ chữ/vùng bấm, focus bàn phím rõ.
+- [x] Nội dung trước thiết lập, hướng dẫn ba bước, nút tạo video cố định và kết quả dễ tìm.
+- [x] Menu tiếng Việt có chữ trên điện thoại, thu gọn công cụ bổ sung/quản lý dự án.
+- [x] Playwright kiểm tra 320/390/768/1440 px và các luồng thực tế cũ.
+- [x] [Hướng dẫn và ảnh](WHITE-WORKSPACE.md).

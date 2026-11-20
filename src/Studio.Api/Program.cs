@@ -61,7 +61,7 @@ using (var scope = app.Services.CreateScope())
 app.MapAiBudget();
 app.UseDefaultFiles();
 app.UseStaticFiles();
-app.MapGet("/api/health", () => Results.Ok(new { status = "ok", version = "0.15.0" }));
+app.MapGet("/api/health", () => Results.Ok(new { status = "ok", version = "0.16.0" }));
 app.MapGet(
     "/api/capabilities",
     (IConfiguration c) =>

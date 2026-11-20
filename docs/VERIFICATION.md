@@ -1,4 +1,4 @@
-# Kiểm chứng bản v0.15
+# Kiểm chứng bản v0.16
 
 Đã chạy trong môi trường Linux với .NET SDK 10.0.403, Node.js 24 và FFmpeg:
 
@@ -150,3 +150,9 @@ Nguồn và mức giới hạn QA: [STORY-ARCHITECT](STORY-ARCHITECT.md).
 ![Creative Studio sau khôi phục và render](creative-studio.png)
 
 [Cách dùng, API và giới hạn](CREATIVE-STUDIO.md). ZIP là backup dự án kèm media, không phải backup toàn database. Ngân sách theo giá tự nhập, chưa đồng bộ hóa đơn; snapshot hồ sơ chưa phải khóa nhận diện bằng ảnh.
+
+## v0.16 — giao diện nền sáng
+
+Ngày 20/11/2026: Angular production build, 142 test .NET, 22 test Node và Playwright regression v0.7–v0.15 đã qua với tên menu mới. Các kiểm tra v0.16 xác nhận nền thẻ trắng/color-scheme light, thứ tự nội dung trước thiết lập, tiêu điểm upload/điều hướng, menu có nhãn và nút chính trong viewport ở 320/390/768/1440 px; không tràn ngang hoặc có page errors. Luồng cắt, ghép, xem/tải video, sắp xếp cảnh, AI contract mô phỏng, backup/khôi phục và QA tiếp tục chạy thực tế như trước. Không gửi yêu cầu AI tính phí.
+
+[Ảnh giao diện và cách dùng](WHITE-WORKSPACE.md). Không tăng budget CSS; tách stylesheet theo bố cục workspace. Chỉ theme của ứng dụng thay đổi, giá trị màu chữ/phụ đề xuất ra video được giữ nguyên.

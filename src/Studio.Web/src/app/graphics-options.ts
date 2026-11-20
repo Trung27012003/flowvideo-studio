@@ -239,7 +239,7 @@ export const defaultTransitions = (): Transitions => ({ style: 'cut', duration: 
         width: 240px;
       }
       .layer {
-        border: 1px solid #334155;
+        border: 1px solid #dbe3ee;
         padding: 0.8rem;
         display: flex;
         gap: 0.7rem;
@@ -247,7 +247,7 @@ export const defaultTransitions = (): Transitions => ({ style: 'cut', duration: 
         width: 100%;
       }
       p {
-        color: #94a3b8;
+        color: #526277;
       }
       input,
       select,

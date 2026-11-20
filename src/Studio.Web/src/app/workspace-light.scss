@@ -1,0 +1,515 @@
+/* White workspace: content first, one clear creation action. */
+.sidebar {
+  width: 240px;
+  padding: 28px 16px;
+  box-shadow: 1px 0 0 #e2e8f0;
+}
+.brand {
+  margin-bottom: 28px;
+}
+.brand small {
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+.nav-label {
+  font-size: 11px;
+  letter-spacing: 0.7px;
+}
+.sidebar > button {
+  border-radius: 10px;
+  min-height: 52px;
+}
+.sidebar > button span {
+  font-size: 14px;
+  font-weight: 600;
+}
+.sidebar > button.active {
+  box-shadow: inset 3px 0 #1d4ed8;
+}
+.local small {
+  font-size: 12px;
+}
+.workspace {
+  margin-left: 240px;
+}
+header {
+  background: #fff;
+  font-size: 14px;
+}
+header select {
+  font-size: 14px;
+}
+.pill {
+  font-size: 12px;
+  white-space: nowrap;
+}
+main {
+  padding: 30px 32px 130px;
+}
+h1 {
+  font-size: 32px;
+  letter-spacing: -0.7px;
+  margin: 6px 0 8px;
+  line-height: 1.35;
+}
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin: 0 0 10px;
+}
+.intro {
+  font-size: 15px;
+  margin-bottom: 24px;
+  max-width: 850px;
+}
+.project-bar {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.project-bar input {
+  flex: 1;
+  min-width: 0;
+  max-width: 360px;
+}
+.project-bar label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.panel {
+  box-shadow: 0 2px 6px #172b4d04;
+}
+.studio-grid {
+  grid-template-columns: minmax(0, 1.6fr) minmax(330px, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+.settings {
+  display: block;
+}
+.settings label {
+  font-size: 14px;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.settings select,
+.settings input {
+  font-size: 14px;
+}
+.settings input[type='checkbox'] {
+  width: 20px;
+}
+.settings .panel-title {
+  align-items: start;
+  flex-wrap: wrap;
+}
+.settings .panel-title > span {
+  font-size: 12px;
+}
+.source .panel-title {
+  flex-wrap: wrap;
+}
+.upload {
+  position: relative;
+  min-height: 168px;
+  background: #f5f9ff;
+  border: 2px dashed #b1caf0;
+  padding: 28px 18px;
+}
+.upload input {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.upload:focus-within {
+  outline: 3px solid #2563eb;
+  outline-offset: 4px;
+}
+.upload b {
+  font-size: 17px;
+}
+.upload span {
+  font-size: 13px;
+  max-width: 370px;
+}
+.asset {
+  min-height: 74px;
+  padding: 14px;
+}
+.asset.chosen {
+  border-width: 2px;
+}
+.asset small {
+  font-size: 12px;
+}
+.asset-list {
+  max-height: 420px;
+}
+.sequence button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px;
+}
+.trim-field {
+  gap: 4px;
+  font-weight: 500;
+}
+.step-guide {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 8px 0 24px;
+}
+.step-guide button {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 1px 12px;
+  text-align: left;
+  justify-content: start;
+  background: #fff;
+  border: 1px solid #dbe3ee;
+  padding: 16px;
+  border-radius: 12px;
+}
+.step-guide button > span {
+  grid-row: span 2;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border-radius: 50%;
+  font-weight: 700;
+}
+.step-guide b {
+  font-size: 14px;
+}
+.step-guide small {
+  font-size: 12px;
+  line-height: 1.5;
+}
+.step-guide .complete {
+  border-color: #93b4ee;
+}
+.create-bar {
+  position: fixed;
+  z-index: 20;
+  left: 272px;
+  right: 32px;
+  bottom: 16px;
+  border: 1px solid #c8d8f0;
+  background: #fff;
+  padding: 16px 20px;
+  border-radius: 14px;
+  box-shadow: 0 8px 32px #172b4d20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.create-bar b {
+  font-size: 15px;
+}
+.create-bar small {
+  font-size: 12px;
+}
+.create-bar .primary {
+  min-height: 50px;
+  padding: 12px 30px;
+  min-width: 200px;
+  font-size: 16px;
+}
+#video-sources,
+#video-settings,
+#video-results {
+  scroll-margin-top: 24px;
+}
+.job {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.job-detail {
+  flex: 1 1 220px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.job-detail b {
+  font-size: 14px;
+}
+.job .download,
+.job button {
+  font-size: 13px;
+}
+.download {
+  padding: 10px 12px;
+  border-radius: 8px;
+  text-align: center;
+}
+.empty {
+  padding: 40px 24px;
+  background: #fff;
+}
+.empty > div {
+  font-size: 40px;
+  margin-bottom: 16px;
+}
+.empty p {
+  font-size: 15px;
+}
+.welcome-note {
+  margin: 16px 0 0;
+  color: #526277;
+}
+.help-steps {
+  padding-left: 24px;
+  line-height: 1.9;
+}
+.help-steps li {
+  margin-bottom: 16px;
+}
+@media (max-width: 1100px) {
+  .studio-grid {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    width: 200px;
+  }
+  .workspace {
+    margin-left: 200px;
+  }
+  .create-bar {
+    left: 224px;
+    right: 24px;
+  }
+}
+@media (max-width: 650px) {
+  .shell {
+    display: block;
+  }
+  .sidebar {
+    position: static;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 14px 12px;
+    gap: 6px;
+    border-bottom: 1px solid #dbe3ee;
+  }
+  .brand {
+    grid-column: 1/-1;
+    justify-content: start;
+    margin: 0 0 8px;
+    font-size: 26px;
+  }
+  .brand span {
+    display: block;
+  }
+  .brand small {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+  .sidebar > button {
+    padding: 10px 4px;
+    gap: 4px;
+    flex-direction: column;
+    min-height: 64px;
+    font-size: 20px;
+  }
+  .sidebar > button span {
+    display: block;
+    font-size: 12px;
+    line-height: 1.3;
+  }
+  .sidebar > button.active {
+    box-shadow: inset 0 -3px #1d4ed8;
+  }
+  .nav-label,
+  .local {
+    display: none;
+  }
+  .workspace {
+    margin-left: 0;
+  }
+  header {
+    height: 68px;
+    padding: 12px 16px;
+  }
+  .header-right {
+    width: 100%;
+  }
+  .header-right select {
+    font-size: 14px;
+  }
+  main {
+    padding: 22px 16px 170px;
+  }
+  h1 {
+    font-size: 25px;
+  }
+  .intro {
+    font-size: 14px;
+  }
+  .project-bar {
+    align-items: stretch;
+  }
+  .project-bar input {
+    max-width: none;
+    flex-basis: 100%;
+  }
+  .project-bar label {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+  .project-bar button {
+    white-space: normal;
+  }
+  .step-guide {
+    gap: 6px;
+  }
+  .step-guide button {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    padding: 10px 5px;
+    gap: 7px;
+  }
+  .step-guide button > span {
+    grid-row: auto;
+  }
+  .step-guide small {
+    display: none;
+  }
+  .step-guide b {
+    font-size: 12px;
+  }
+  .create-bar {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    padding: 12px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .create-bar > div {
+    width: 100%;
+  }
+  .create-bar small {
+    display: none;
+  }
+  .create-bar .primary {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+  }
+  .two {
+    grid-template-columns: 1fr 1fr;
+  }
+  .panel-title {
+    gap: 8px;
+  }
+  .panel-title > span {
+    font-size: 12px;
+  }
+  .source .panel-title h2 {
+    font-size: 17px;
+  }
+  .settings {
+    display: block;
+  }
+  .upload {
+    min-height: 150px;
+  }
+  .job-detail {
+    flex-basis: 190px;
+  }
+}
+.extra-settings {
+  border-top: 1px solid #dbe3ee;
+  margin-top: 8px;
+  padding-top: 8px;
+}
+.extra-settings > summary {
+  color: #1d4ed8;
+  font-weight: 600;
+}
+.project-management {
+  margin: -8px 0 20px;
+}
+.project-management > summary {
+  color: #526277;
+  font-size: 13px;
+}
+.project-management .project-bar {
+  margin: 8px 0 0;
+}
+.selection-help {
+  font-size: 13px;
+  color: #526277;
+  margin: 16px 0 0;
+}
+.settings > label:has(input[type='checkbox']),
+.extra-settings > label:has(input[type='checkbox']) {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+.project-switcher {
+  margin: 0 0 12px;
+}
+.project-switcher > summary {
+  color: #526277;
+  font-size: 13px;
+}
+.project-switcher .project-bar {
+  margin: 12px 0 0;
+}
+.project-management {
+  margin: 0 0 16px;
+}
+.settings .two {
+  grid-template-columns: minmax(0, 1fr) minmax(100px, 0.55fr);
+  margin-bottom: 16px;
+  align-items: stretch;
+}
+.settings .two label {
+  justify-content: space-between;
+  margin: 0;
+}
+@media (max-width: 650px) {
+  .sidebar > button {
+    flex-direction: row;
+    min-height: 44px;
+    gap: 5px;
+    font-size: 16px;
+    padding: 8px 4px;
+  }
+  .sidebar > button span {
+    font-size: 12px;
+  }
+  .brand {
+    margin-bottom: 2px;
+  }
+  .eyebrow {
+    display: none;
+  }
+  .intro {
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+  .project-switcher,
+  .project-management {
+    margin-bottom: 8px;
+  }
+  .project-switcher > summary,
+  .project-management > summary {
+    font-size: 12px;
+  }
+}

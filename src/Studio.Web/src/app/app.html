@@ -1,32 +1,28 @@
 <div class="shell">
   <aside class="sidebar">
     <a class="brand" href="/"
-      >◈ <span>FlowVideo<small>PERSONAL AI STUDIO</small></span></a
+      >◈ <span>FlowVideo<small>TẠO VIDEO DỄ DÀNG</small></span></a
     >
     <div class="nav-label">KHÔNG GIAN SÁNG TẠO</div>
-    <button
-      aria-label="Studio & render"
-      [class.active]="tab() === 'studio'"
-      (click)="tab.set('studio')"
-    >
-      ▷ <span>Studio & render</span>
+    <button aria-label="Tạo video" [class.active]="tab() === 'studio'" (click)="tab.set('studio')">
+      ▷ <span>Tạo video</span>
     </button>
     <button
-      aria-label="Thư viện media"
+      aria-label="Ảnh và video"
       [class.active]="tab() === 'library'"
       (click)="tab.set('library')"
     >
-      ▦ <span>Thư viện media</span>
+      ▦ <span>Ảnh và video</span>
     </button>
     <button
-      aria-label="Kịch bản AI"
+      aria-label="Viết kịch bản"
       [class.active]="tab() === 'script'"
       (click)="tab.set('script')"
     >
-      ✧ <span>Kịch bản AI</span>
+      ✧ <span>Viết kịch bản</span>
     </button>
-    <button aria-label="Storyboard" [class.active]="tab() === 'board'" (click)="tab.set('board')">
-      ▤ <span>Storyboard</span>
+    <button aria-label="Sắp xếp cảnh" [class.active]="tab() === 'board'" (click)="tab.set('board')">
+      ▤ <span>Sắp xếp cảnh</span>
     </button>
     <button
       aria-label="Giọng đọc & phụ đề"
@@ -36,20 +32,22 @@
       ♫ <span>Giọng đọc & phụ đề</span>
     </button>
     <button
-      aria-label="Lộ trình phát triển"
+      aria-label="Hướng dẫn"
       [class.active]="tab() === 'roadmap'"
       (click)="tab.set('roadmap')"
     >
-      ☷ <span>Lộ trình phát triển</span>
+      ☷ <span>Hướng dẫn</span>
     </button>
     <div class="local">
-      <span class="dot"></span> Local workspace<small>Media được lưu trên máy chạy backend.</small>
+      <span class="dot"></span> Lưu trên máy của bạn<small
+        >Ảnh, video và dự án được lưu tại máy chạy ứng dụng.</small
+      >
     </div>
   </aside>
   <div class="workspace">
     <header>
       <span
-        >Workspace
+        >Không gian của bạn
         <b
           >/
           {{
@@ -62,13 +60,13 @@
                   : tab() === 'voice'
                     ? 'Giọng đọc & phụ đề'
                     : tab() === 'board'
-                      ? 'Storyboard'
+                      ? 'Sắp xếp cảnh'
                       : 'Lộ trình'
           }}</b
         ></span
       >
       <div class="header-right">
-        <span class="pill">MVP v0.15</span
+        <span class="pill">FlowVideo Studio</span
         ><select
           aria-label="Chọn dự án"
           [ngModel]="projectId()"
@@ -82,11 +80,11 @@
       </div>
     </header>
     <main>
-      <div class="eyebrow">CREATE SOMETHING WORTH WATCHING</div>
+      <div class="eyebrow">ĐƠN GIẢN HÓA VIỆC LÀM VIDEO</div>
       <h1>
         {{
           tab() === 'studio'
-            ? 'Từ ý tưởng đến từng khung hình.'
+            ? 'Tạo video theo cách của bạn.'
             : tab() === 'library'
               ? 'Tài nguyên cho câu chuyện của bạn.'
               : tab() === 'script'
@@ -98,42 +96,60 @@
                     : 'Từng bước hoàn thiện studio.'
         }}
       </h1>
-      <p class="intro">Studio cá nhân để ghép video, tạo loop, lồng âm thanh và thêm phụ đề.</p>
-      <form class="project-bar" (ngSubmit)="createProject()">
-        <input
-          name="projectName"
-          [(ngModel)]="projectName"
-          placeholder="Tên dự án mới…"
-          maxlength="120"
-          aria-label="Tên dự án mới"
-        /><button class="secondary" [disabled]="busy() || !projectName.trim()">＋ Tạo dự án</button>
-        <label class="secondary import-file" [class.disabled]="busy()"
-          >Nhập storyboard JSON<input
-            type="file"
-            accept=".json,application/json"
-            aria-label="Nhập storyboard JSON"
-            (change)="importStoryboard($event)"
-            [disabled]="busy()"
-        /></label>
-      </form>
+      <p class="intro">
+        Ghép ảnh và video, thêm lời đọc, nhạc hoặc phụ đề. Bạn có thể bắt đầu bằng các thiết lập có
+        sẵn.
+      </p>
+      <details class="project-switcher" [open]="!projectId()">
+        <summary>Tạo hoặc mở dự án khác</summary>
+        <form class="project-bar" (ngSubmit)="createProject()">
+          <input
+            name="projectName"
+            #newProjectName
+            [(ngModel)]="projectName"
+            placeholder="Tên dự án mới…"
+            maxlength="120"
+            aria-label="Tên dự án mới"
+          /><button
+            [class.primary]="!projectId()"
+            [class.secondary]="!!projectId()"
+            [disabled]="busy() || !projectName.trim()"
+          >
+            ＋ Tạo dự án
+          </button>
+          <label class="secondary import-file" [class.disabled]="busy()"
+            >Mở bản lưu (.json)<input
+              type="file"
+              accept=".json,application/json"
+              aria-label="Nhập storyboard JSON"
+              (change)="importStoryboard($event)"
+              [disabled]="busy()"
+          /></label>
+        </form>
+      </details>
       @if (projectId()) {
-        <div class="project-bar">
-          <label>Tên dự án hiện tại<input [(ngModel)]="renameProjectText" maxlength="120" /></label>
-          <button
-            class="secondary"
-            (click)="renameProject()"
-            [disabled]="busy() || !renameProjectText.trim()"
-          >
-            Đổi tên dự án
-          </button>
-          <button
-            class="secondary"
-            (click)="duplicateProject()"
-            [disabled]="busy() || !documentLoaded()"
-          >
-            Nhân bản dự án kèm media
-          </button>
-        </div>
+        <details class="project-management">
+          <summary>Đổi tên hoặc sao chép dự án</summary>
+          <div class="project-bar">
+            <label
+              >Tên dự án hiện tại<input [(ngModel)]="renameProjectText" maxlength="120"
+            /></label>
+            <button
+              class="secondary"
+              (click)="renameProject()"
+              [disabled]="busy() || !renameProjectText.trim()"
+            >
+              Đổi tên dự án
+            </button>
+            <button
+              class="secondary"
+              (click)="duplicateProject()"
+              [disabled]="busy() || !documentLoaded()"
+            >
+              Nhân bản dự án kèm media
+            </button>
+          </div>
+        </details>
       }
       @if (error()) {
         <div class="alert error" role="alert">{{ error() }}</div>
@@ -146,170 +162,58 @@
       @if (notice()) {
         <div class="alert" role="status">{{ notice() }}</div>
       }
-      <app-creative-workspace
-        [projectId]="projectId()"
-        [assets]="assets()"
-        [scenes]="scenes()"
-        (restored)="restoredProject($event)"
-        (continuity)="attachContinuity($event)"
-      />
       @if (tab() === 'studio') {
         @if (!projectId()) {
           <div class="empty">
             <div>◈</div>
-            <h2>Studio của bạn bắt đầu tại đây</h2>
-            <p>Tạo một dự án, thêm ảnh hoặc video và bắt đầu dựng.</p>
+            <h2>Làm video đầu tiên chỉ với 3 bước</h2>
+            <p>Đặt tên dự án → thêm ảnh hoặc video → bấm Tạo video ngay.</p>
+            <button class="primary" (click)="focusProjectName()">Bắt đầu tạo video</button>
+            <p class="welcome-note">
+              Không cần biết kỹ thuật. Các thiết lập ban đầu đã sẵn sàng cho bạn.
+            </p>
           </div>
         } @else {
+          <nav class="step-guide" aria-label="Các bước tạo video">
+            <button (click)="goToStep('video-sources')" [class.complete]="selected().length > 0">
+              <span>1</span><b>Chọn nội dung</b><small>Thêm ảnh hoặc video</small>
+            </button>
+            <button (click)="goToStep('video-settings')">
+              <span>2</span><b>Chỉnh theo ý bạn</b
+              ><small>Dùng thiết lập có sẵn hoặc tùy chỉnh</small>
+            </button>
+            <button (click)="goToStep('video-results')" [class.complete]="completedJobs() > 0">
+              <span>3</span><b>Tạo và tải xuống</b><small>Xem video đã hoàn tất</small>
+            </button>
+          </nav>
           <div class="studio-grid">
-            <section class="panel settings">
-              <app-audio-options [(tuning)]="audioTuning" [disabled]="busy()" />
-              <app-caption-options [(style)]="captionStyle" [disabled]="busy()" />
-              <app-render-options [(options)]="effects" [disabled]="busy()" />
-              <app-graphics-options
-                [(options)]="branding"
-                [(transitions)]="transitions"
-                [assets]="assets()"
-                [mode]="mode"
-                [disabled]="busy()"
-              />
+            <section class="panel source" id="video-sources" tabindex="-1">
               <div class="panel-title">
-                <h2>Thiết lập video</h2>
-                <span>01</span>
-              </div>
-              <label
-                >Cách vừa khung<select [(ngModel)]="fit">
-                  <option value="contain">Giữ trọn hình (viền)</option>
-                  <option value="cover">Lấp đầy (cắt giữa)</option>
-                </select></label
-              >
-              <label
-                >Fade đầu/cuối (s)<input
-                  type="number"
-                  min="0"
-                  max="2"
-                  step="0.1"
-                  [(ngModel)]="fadeSeconds"
-              /></label>
-              <label><input type="checkbox" [(ngModel)]="duckMusic" />Hạ nhạc khi có giọng</label>
-              <label
-                >Chế độ dựng<select [(ngModel)]="mode">
-                  <option value="concat">Ghép ảnh / video</option>
-                  <option value="loop">Lặp một ảnh / video</option>
-                </select></label
-              >
-              @if (mode === 'loop') {
-                <label
-                  >Kiểu lặp video<select aria-label="Kiểu lặp video" [(ngModel)]="loopStyle">
-                    <option value="direct">Lặp trực tiếp</option>
-                    <option value="reverse">Đảo chiều rồi lặp</option>
-                    <option value="pingpong">Tiến lùi ping-pong</option>
-                    <option value="crossfade">Crossfade đầu/cuối</option>
-                  </select></label
-                >
-                @if (loopStyle === 'crossfade') {
-                  <label
-                    >Crossfade mối nối (s)<input
-                      type="number"
-                      min="0.05"
-                      max="2"
-                      step="0.05"
-                      [(ngModel)]="loopCrossfade"
-                  /></label>
-                }
-                <p class="hint">
-                  Reverse/ping-pong: chu kỳ nguồn tối đa 8 giây, 720p. Crossfade: tối đa 30 giây,
-                  chu kỳ dài hơn hai lần fade. Điểm vào/ra bên dưới giới hạn chu kỳ; giới hạn giây
-                  phía trên là độ dài bản xuất.
-                </p>
-              }
-              <div class="two">
-                <label
-                  >Tỉ lệ<select [(ngModel)]="ratio">
-                    <option value="9:16">9:16 · Dọc</option>
-                    <option value="16:9">16:9 · Ngang</option>
-                  </select></label
-                ><label
-                  >Giới hạn (giây)<input type="number" min="1" max="600" [(ngModel)]="duration"
-                /></label>
-              </div>
-              <label
-                >Độ phân giải<select aria-label="Độ phân giải" [(ngModel)]="resolution">
-                  <option [ngValue]="720">720p</option>
-                  <option [ngValue]="1080">1080p</option>
-                </select></label
-              >
-              <label
-                >Âm lượng giọng · {{ voiceVolume }}%<input
-                  type="range"
-                  min="0"
-                  max="200"
-                  [(ngModel)]="voiceVolume"
-                  aria-label="Âm lượng giọng Studio"
-              /></label>
-              <label
-                >Âm lượng nhạc · {{ musicVolume }}%<input
-                  type="range"
-                  min="0"
-                  max="200"
-                  [(ngModel)]="musicVolume"
-                  aria-label="Âm lượng nhạc Studio"
-              /></label>
-              <label
-                >Giọng đọc từ file audio<select [(ngModel)]="voiceId">
-                  <option value="">Không sử dụng</option>
-                  @for (a of audio(); track a.id) {
-                    <option [value]="a.id">{{ a.name }}</option>
-                  }
-                </select></label
-              >
-              <label
-                >Nhạc nền<select [(ngModel)]="musicId">
-                  <option value="">Không sử dụng</option>
-                  @for (a of audio(); track a.id) {
-                    <option [value]="a.id">{{ a.name }}</option>
-                  }
-                </select></label
-              >
-              <label
-                >Phụ đề SRT · UTF-8<select [(ngModel)]="subtitleId">
-                  <option value="">Không sử dụng</option>
-                  @for (a of subtitles(); track a.id) {
-                    <option [value]="a.id">{{ a.name }}</option>
-                  }
-                </select></label
-              >
-              <div class="hint">
-                Âm thanh gốc của clip sẽ được bỏ. Ảnh hiển thị 5 giây khi ghép; loop dùng đúng thời
-                lượng đã chọn. Chế độ ghép xuất tối đa thời lượng giới hạn.
-              </div>
-              <button
-                class="primary full"
-                (click)="render()"
-                [disabled]="busy() || selected().length === 0"
-              >
-                ▷ Tạo & chạy video
-              </button>
-            </section>
-            <section class="panel source">
-              <div class="panel-title">
-                <h2>Cảnh & thứ tự ghép</h2>
+                <h2>1. Chọn ảnh và video</h2>
                 <span>{{ selected().length }} cảnh</span>
               </div>
               <label class="upload"
                 ><input
                   type="file"
+                  aria-label="Thêm ảnh, video hoặc âm thanh"
                   multiple
                   accept=".mp4,.mov,.mkv,.webm,.jpg,.jpeg,.png,.mp3,.wav,.m4a,.ogg,.srt"
                   (change)="upload($event)"
                   [disabled]="busy()"
-                /><b>＋ Nhập media</b
-                ><span>Ảnh, video, audio hoặc SRT · tối đa 250 MB / file</span></label
+                /><b>＋ Thêm ảnh hoặc video</b
+                ><span
+                  >Bạn cũng có thể thêm nhạc, lời đọc và phụ đề · tối đa 250 MB mỗi tệp</span
+                ></label
               >
+              <p class="selection-help">
+                Bấm vào các tệp muốn đưa vào video. Dấu ✓ cho biết tệp đã được chọn.
+              </p>
               <div class="asset-list">
                 @for (a of media(); track a.id) {
                   <button
                     class="asset"
+                    [attr.aria-pressed]="selected().includes(a.id)"
+                    [disabled]="busy()"
                     [class.chosen]="selected().includes(a.id)"
                     (click)="toggle(a.id)"
                   >
@@ -319,12 +223,14 @@
                     ><span class="check">{{ selected().includes(a.id) ? '✓' : '＋' }}</span>
                   </button>
                 } @empty {
-                  <div class="small-empty">Thêm media để bắt đầu xây dựng câu chuyện.</div>
+                  <div class="small-empty">
+                    Chưa có ảnh hoặc video. Bấm nút phía trên để chọn từ máy tính.
+                  </div>
                 }
               </div>
               @if (selected().length) {
                 <div class="sequence">
-                  <h3>Thứ tự xuất</h3>
+                  <h3>Thứ tự xuất hiện trong video</h3>
                   @for (id of selected(); track id; let i = $index) {
                     <div>
                       <span>{{ i + 1 }}. {{ name(id) }}</span>
@@ -363,10 +269,155 @@
                 </div>
               }
             </section>
+            <section class="panel settings" id="video-settings" tabindex="-1">
+              <div class="panel-title">
+                <h2>2. Chỉnh video</h2>
+                <span>Có sẵn thiết lập phù hợp</span>
+              </div>
+              <label
+                >Chế độ dựng<select [(ngModel)]="mode">
+                  <option value="concat">Ghép ảnh / video</option>
+                  <option value="loop">Lặp một ảnh / video</option>
+                </select></label
+              >
+              @if (mode === 'loop') {
+                <label
+                  >Kiểu lặp video<select aria-label="Kiểu lặp video" [(ngModel)]="loopStyle">
+                    <option value="direct">Lặp trực tiếp</option>
+                    <option value="reverse">Đảo chiều rồi lặp</option>
+                    <option value="pingpong">Tiến lùi ping-pong</option>
+                    <option value="crossfade">Crossfade đầu/cuối</option>
+                  </select></label
+                >
+                @if (loopStyle === 'crossfade') {
+                  <label
+                    >Crossfade mối nối (s)<input
+                      type="number"
+                      min="0.05"
+                      max="2"
+                      step="0.05"
+                      [(ngModel)]="loopCrossfade"
+                  /></label>
+                }
+                <p class="hint">
+                  Reverse/ping-pong: chu kỳ nguồn tối đa 8 giây, 720p. Crossfade: tối đa 30 giây,
+                  chu kỳ dài hơn hai lần fade. Điểm vào/ra bên dưới giới hạn chu kỳ; giới hạn giây
+                  phía trên là độ dài bản xuất.
+                </p>
+              }
+              <div class="two">
+                <label
+                  >Tỉ lệ<select [(ngModel)]="ratio">
+                    <option value="9:16">Video dọc · TikTok, Reels</option>
+                    <option value="16:9">Video ngang · YouTube</option>
+                  </select></label
+                ><label
+                  >Dài tối đa (giây)<input type="number" min="1" max="600" [(ngModel)]="duration"
+                /></label>
+              </div>
+              <label
+                >Độ phân giải<select aria-label="Độ phân giải" [(ngModel)]="resolution">
+                  <option [ngValue]="720">720p</option>
+                  <option [ngValue]="1080">1080p</option>
+                </select></label
+              >
+              <details class="extra-settings">
+                <summary>Thêm nhạc, phụ đề hoặc hiệu ứng</summary>
+                <p class="hint">
+                  Không bắt buộc. Bạn có thể giữ nguyên các mục này để tạo video trước.
+                </p>
+                <label
+                  >Cách vừa khung<select [(ngModel)]="fit">
+                    <option value="contain">Giữ trọn hình (viền)</option>
+                    <option value="cover">Lấp đầy (cắt giữa)</option>
+                  </select></label
+                >
+                <label
+                  >Mờ dần ở đầu/cuối (giây)<input
+                    type="number"
+                    min="0"
+                    max="2"
+                    step="0.1"
+                    [(ngModel)]="fadeSeconds"
+                /></label>
+                <label><input type="checkbox" [(ngModel)]="duckMusic" />Hạ nhạc khi có giọng</label>
+                <label
+                  >Âm lượng giọng · {{ voiceVolume }}%<input
+                    type="range"
+                    min="0"
+                    max="200"
+                    [(ngModel)]="voiceVolume"
+                    aria-label="Âm lượng giọng Studio"
+                /></label>
+                <label
+                  >Âm lượng nhạc · {{ musicVolume }}%<input
+                    type="range"
+                    min="0"
+                    max="200"
+                    [(ngModel)]="musicVolume"
+                    aria-label="Âm lượng nhạc Studio"
+                /></label>
+                <label
+                  >Giọng đọc từ file audio<select [(ngModel)]="voiceId">
+                    <option value="">Không sử dụng</option>
+                    @for (a of audio(); track a.id) {
+                      <option [value]="a.id">{{ a.name }}</option>
+                    }
+                  </select></label
+                >
+                <label
+                  >Nhạc nền<select [(ngModel)]="musicId">
+                    <option value="">Không sử dụng</option>
+                    @for (a of audio(); track a.id) {
+                      <option [value]="a.id">{{ a.name }}</option>
+                    }
+                  </select></label
+                >
+                <label
+                  >Phụ đề SRT · UTF-8<select [(ngModel)]="subtitleId">
+                    <option value="">Không sử dụng</option>
+                    @for (a of subtitles(); track a.id) {
+                      <option [value]="a.id">{{ a.name }}</option>
+                    }
+                  </select></label
+                >
+                <div class="hint">
+                  Âm thanh gốc của clip sẽ được bỏ. Ảnh hiển thị 5 giây khi ghép; loop dùng đúng
+                  thời lượng đã chọn. Chế độ ghép xuất tối đa thời lượng giới hạn.
+                </div>
+                <app-audio-options [(tuning)]="audioTuning" [disabled]="busy()" />
+                <app-caption-options [(style)]="captionStyle" [disabled]="busy()" />
+                <app-render-options [(options)]="effects" [disabled]="busy()" />
+                <app-graphics-options
+                  [(options)]="branding"
+                  [(transitions)]="transitions"
+                  [assets]="assets()"
+                  [mode]="mode"
+                  [disabled]="busy()"
+                />
+              </details>
+            </section>
           </div>
-          <section class="panel queue">
+          <div class="create-bar" aria-label="Tạo video">
+            <div>
+              <b>{{
+                selected().length
+                  ? selected().length + ' mục đã chọn'
+                  : 'Hãy chọn ảnh hoặc video để bắt đầu'
+              }}</b
+              ><small>Ảnh/video gốc được giữ nguyên. Bản hoàn tất sẽ xuất hiện bên dưới.</small>
+            </div>
+            <button
+              class="primary"
+              (click)="render()"
+              [disabled]="busy() || selected().length === 0"
+            >
+              {{ busy() ? 'Đang xử lý…' : 'Tạo video ngay' }} <span aria-hidden="true">→</span>
+            </button>
+          </div>
+          <section class="panel queue" id="video-results" tabindex="-1">
             <div class="panel-title">
-              <h2>Hàng đợi render</h2>
+              <h2>3. Video của bạn</h2>
               <span>100 tác vụ gần nhất · tự cập nhật</span>
             </div>
             <div class="queue-stats" role="status">
@@ -428,7 +479,9 @@
                     (click)="preview.set('/api/jobs/' + j.id + '/download')"
                   >
                     Xem</button
-                  ><a class="download" [href]="'/api/jobs/' + j.id + '/download'">Tải MP4 ↓</a>
+                  ><a class="download primary" [href]="'/api/jobs/' + j.id + '/download'"
+                    >Tải MP4 ↓</a
+                  >
                 }
                 @if (j.status === 'Succeeded' && j.hasSubtitles) {
                   <a class="download" [href]="'/api/jobs/' + j.id + '/subtitles'">Tải SRT ↓</a>
@@ -444,7 +497,7 @@
               </div>
             } @empty {
               <div class="small-empty">
-                Video của bạn sẽ xuất hiện ở đây sau khi bấm Tạo & chạy.
+                Sau khi chọn nội dung, bấm Tạo video ngay. Bạn có thể xem và tải video tại đây.
               </div>
             }
           </section>
@@ -777,7 +830,7 @@
               class="script-output"
               [ngModel]="script()"
               (ngModelChange)="script.set($event)"
-              placeholder="Kịch bản AI sẽ xuất hiện tại đây. Kịch bản chưa tự tạo media hoặc đưa vào timeline."
+              placeholder="Viết kịch bản sẽ xuất hiện tại đây. Kịch bản chưa tự tạo media hoặc đưa vào timeline."
               aria-label="Kịch bản"
             ></textarea>
             <p class="hint">
@@ -1304,6 +1357,18 @@
       }
       @if (tab() === 'roadmap') {
         <section class="panel roadmap">
+          <h2>Bắt đầu từ đâu?</h2>
+          <ol class="help-steps">
+            <li><b>Tạo một dự án.</b> Đặt tên dễ nhớ, ví dụ “Kỷ niệm gia đình”.</li>
+            <li>
+              <b>Thêm ảnh hoặc video.</b> Bấm vào từng tệp để chọn, dùng nút lên/xuống để sắp xếp.
+            </li>
+            <li>
+              <b>Tạo video.</b> Giữ thiết lập có sẵn nếu chưa quen; bấm nút xanh Tạo video ngay.
+            </li>
+            <li><b>Xem và tải xuống.</b> Chờ trạng thái Hoàn tất rồi bấm Xem hoặc Tải MP4.</li>
+          </ol>
+          <button class="primary" (click)="tab.set('studio')">Đi đến trang tạo video</button>
           <h2>Đã hoạt động trong v0.15</h2>
           <p>
             v0.15 thêm hồ sơ nhân vật/bối cảnh theo bản chụp, chữ/logo/CTA, chuyển cảnh giữ thời
@@ -1330,8 +1395,15 @@
           </p>
         </section>
       }
+      <app-creative-workspace
+        [projectId]="projectId()"
+        [assets]="assets()"
+        [scenes]="scenes()"
+        (restored)="restoredProject($event)"
+        (continuity)="attachContinuity($event)"
+      />
     </main>
-    <footer>FLOWVIDEO STUDIO <span>Made for your next story.</span></footer>
+    <footer>FLOWVIDEO STUDIO <span>Làm video dễ dàng, theo cách của bạn.</span></footer>
   </div>
 </div>
 

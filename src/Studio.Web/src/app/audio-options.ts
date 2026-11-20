@@ -82,7 +82,7 @@ export function defaultAudioTuning(): AudioTuning {
   styles: [
     `
       details {
-        border: 1px solid #334155;
+        border: 1px solid #dbe3ee;
         border-radius: 10px;
         padding: 14px;
         margin: 18px 0;
@@ -90,7 +90,7 @@ export function defaultAudioTuning(): AudioTuning {
       summary {
         cursor: pointer;
         font-weight: 600;
-        font-size: 12px;
+        font-size: 14px;
       }
       .grid {
         display: grid;
@@ -101,7 +101,7 @@ export function defaultAudioTuning(): AudioTuning {
       label {
         display: flex;
         flex-direction: column;
-        font-size: 11px;
+        font-size: 14px;
         gap: 7px;
         min-width: 0;
       }
@@ -116,12 +116,12 @@ export function defaultAudioTuning(): AudioTuning {
         width: auto;
       }
       p {
-        font-size: 11px;
+        font-size: 14px;
         line-height: 1.8;
-        color: #91a3ba;
+        color: #526277;
       }
       button {
-        font-size: 11px;
+        font-size: 14px;
       }
     `,
   ],

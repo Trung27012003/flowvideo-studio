@@ -163,13 +163,13 @@ export function defaultSceneOptions(): SceneOptions {
   styles: [
     `
       details {
-        border-top: 1px solid #334155;
+        border-top: 1px solid #dbe3ee;
         padding: 12px 0;
         margin: 14px 0;
       }
       summary {
         cursor: pointer;
-        font-size: 12px;
+        font-size: 14px;
         font-weight: 600;
       }
       .grid {
@@ -182,7 +182,7 @@ export function defaultSceneOptions(): SceneOptions {
         display: flex;
         flex-direction: column;
         gap: 6px;
-        font-size: 11px;
+        font-size: 14px;
         min-width: 0;
         margin: 8px 0;
       }
@@ -202,9 +202,9 @@ export function defaultSceneOptions(): SceneOptions {
         min-height: 70px;
       }
       p {
-        font-size: 11px;
+        font-size: 14px;
         line-height: 1.8;
-        color: #91a3ba;
+        color: #526277;
       }
     `,
   ],

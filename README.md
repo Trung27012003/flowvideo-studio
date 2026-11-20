@@ -2,7 +2,7 @@
 
 [![Build and media smoke test](https://github.com/Trung27012003/flowvideo-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/Trung27012003/flowvideo-studio/actions/workflows/ci.yml)
 
-Studio video cá nhân bằng **Angular 21 + ASP.NET Core / .NET 10 + FFmpeg**. Giao diện tiếng Việt, hàng đợi render lưu bền vững và kho media local.
+Studio video cá nhân bằng **Angular 21 + ASP.NET Core / .NET 10 + FFmpeg**. Giao diện nền sáng bằng tiếng Việt, hàng đợi render lưu bền vững và kho media local.
 
 ![Giao diện FlowVideo Studio](docs/studio-preview.png)
 
@@ -25,13 +25,17 @@ bash scripts/dev.sh
 
 Mở **http://127.0.0.1:4200**. API chạy tại `http://127.0.0.1:5080`. Angular proxy chuyển `/api` tới backend. Trên Windows, chạy hai lệnh trong hai terminal: `dotnet run --project src/Studio.Api --urls http://127.0.0.1:5080` và `npm start` trong `src/Studio.Web`.
 
-Tạo dự án → nhập media → chọn cảnh theo thứ tự → chỉnh điểm vào/ra từng clip nếu cần → chọn audio/SRT nếu cần → **Tạo & chạy video**. Hàng đợi tải 100 job gần nhất; tự cập nhật mỗi 2,5 giây khi có tác vụ đang xử lý, 15 giây khi rảnh và tạm ngừng khi tab bị ẩn. Khi hoàn tất, xem hoặc tải MP4.
+Tạo dự án → nhập media → chọn cảnh theo thứ tự → chỉnh điểm vào/ra từng clip nếu cần → chọn audio/SRT nếu cần → **Tạo video ngay**. Hàng đợi tải 100 job gần nhất; tự cập nhật mỗi 2,5 giây khi có tác vụ đang xử lý, 15 giây khi rảnh và tạm ngừng khi tab bị ẩn. Khi hoàn tất, xem hoặc tải MP4.
 
 ## AI tùy chọn
 
 Đặt biến môi trường `OPENAI_API_KEY` trong terminal chạy backend; `OPENAI_MODEL` mặc định `gpt-4o-mini`. Không đặt key trong Angular hay commit vào Git. File `.env.example` chỉ là mẫu; ứng dụng **không tự đọc `.env`**. Tạo kịch bản, giọng đọc và nhận diện phụ đề đều có thể phát sinh phí. `OPENAI_TTS_MODEL` mặc định `gpt-4o-mini-tts`; STT dùng `whisper-1` để lấy mốc thời gian. Cần model được tài khoản cho phép sử dụng.
 
 Bấm **Lưu kịch bản** để giữ nội dung theo dự án. Có thể chia các đoạn thành cảnh, chọn tư liệu và dựng bằng storyboard; Ảnh có thể tạo riêng bằng nút AI cho từng cảnh hoặc tạo theo batch trong quy trình một nút.
+
+## Giao diện dễ sử dụng v0.16
+
+Nền trắng, chữ rõ, menu bằng tiếng Việt và luồng **Chọn nội dung → Chỉnh video → Tạo và tải xuống**. Nút **Tạo video ngay** luôn dễ thấy; nhạc/phụ đề/hiệu ứng thu gọn, không cần chỉnh để bắt đầu. Trên điện thoại vẫn có nhãn menu và vùng bấm lớn. [Hướng dẫn và ảnh giao diện](docs/WHITE-WORKSPACE.md).
 
 ## Creative Studio v0.15
 

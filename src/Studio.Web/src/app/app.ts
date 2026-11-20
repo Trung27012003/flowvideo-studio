@@ -63,7 +63,7 @@ interface Job {
     StoryArchitect,
   ],
   templateUrl: './app.html',
-  styleUrl: './app.scss',
+  styleUrls: ['./app.scss', './workspace-light.scss'],
 })
 export class App implements OnInit, OnDestroy {
   projects = signal<Project[]>([]);
@@ -72,6 +72,21 @@ export class App implements OnInit, OnDestroy {
   jobs = signal<Job[]>([]);
   selected = signal<string[]>([]);
   tab = signal('studio');
+  @ViewChild('newProjectName') newProjectName?: ElementRef<HTMLInputElement>;
+  completedJobs = computed(() => this.jobs().filter((j) => j.status === 'Succeeded').length);
+  focusProjectName() {
+    this.newProjectName?.nativeElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    this.newProjectName?.nativeElement.focus();
+  }
+  goToStep(id: string) {
+    const target = document.getElementById(id);
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      block: 'start',
+    });
+  }
+
   busy = signal(false);
   error = signal('');
   notice = signal('');

@@ -127,14 +127,14 @@ export function defaultEffects(): Effects {
   styles: [
     `
       .effects {
-        border: 1px solid #334155;
+        border: 1px solid #dbe3ee;
         border-radius: 10px;
         padding: 14px;
         margin: 18px 0;
       }
       summary {
         cursor: pointer;
-        font-size: 12px;
+        font-size: 14px;
         font-weight: 600;
       }
       .grid {
@@ -147,8 +147,8 @@ export function defaultEffects(): Effects {
         display: flex;
         flex-direction: column;
         gap: 7px;
-        font-size: 11px;
-        color: #b3c3d8;
+        font-size: 14px;
+        color: #526277;
         min-width: 0;
       }
       input,
@@ -163,13 +163,13 @@ export function defaultEffects(): Effects {
         width: auto;
       }
       p {
-        font-size: 11px;
+        font-size: 14px;
         line-height: 1.8;
-        color: #91a3ba;
+        color: #526277;
         margin: 12px 0 0;
       }
       button {
-        font-size: 11px;
+        font-size: 14px;
       }
     `,
   ],
