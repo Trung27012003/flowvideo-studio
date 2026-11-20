@@ -170,7 +170,14 @@ public class ProductionTests
         Assert.Equal(result.Scenes[0].Duration + .5, cues[1].Start, 2);
         var metadata = await c.GetFromJsonAsync<JsonElement>($"/api/jobs/{rid}/media-info");
         Assert.Equal("aac", metadata.GetProperty("audioCodec").GetString());
-        Assert.InRange(metadata.GetProperty("duration").GetDouble(), 3, 3.5);
+        // MP3 encoder padding differs across FFmpeg builds: the saved scene timeline
+        // is the expected length, including the silent scene, rather than a fixed 3s floor.
+        var expectedDuration = result.Scenes.Sum(scene => scene.Duration);
+        Assert.InRange(
+            metadata.GetProperty("duration").GetDouble(),
+            expectedDuration - .1,
+            expectedDuration + .1
+        );
         Assert.Empty(Directory.GetDirectories(Path.Combine(app.Data, "temp"), "production-*"));
         Assert.Equal(
             "alloy",
