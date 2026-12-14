@@ -27,6 +27,10 @@ Mở **http://127.0.0.1:4200**. API chạy tại `http://127.0.0.1:5080`. Angula
 
 Tạo dự án → nhập media → chọn cảnh theo thứ tự → chỉnh điểm vào/ra từng clip nếu cần → chọn audio/SRT nếu cần → **Tạo video ngay**. Hàng đợi tải 100 job gần nhất; tự cập nhật mỗi 2,5 giây khi có tác vụ đang xử lý, 15 giây khi rảnh và tạm ngừng khi tab bị ẩn. Khi hoàn tất, xem hoặc tải MP4.
 
+## Tải bản chạy từ Releases
+
+[GitHub Releases](https://github.com/Trung27012003/flowvideo-studio/releases) cung cấp gói Windows x64 và Linux x64 đã gồm .NET runtime + giao diện web. Không cần SDK/Node.js. Giải nén rồi chạy **Start-FlowVideo.cmd** (Windows) hoặc **start-flowvideo.sh** (Linux). **FFmpeg/ffprobe cần cài riêng.** [Hướng dẫn đầy đủ và vị trí dữ liệu](packaging/HUONG-DAN.md).
+
 ## AI tùy chọn
 
 Đặt biến môi trường `OPENAI_API_KEY` trong terminal chạy backend; `OPENAI_MODEL` mặc định `gpt-4o-mini`. Không đặt key trong Angular hay commit vào Git. File `.env.example` chỉ là mẫu; ứng dụng **không tự đọc `.env`**. Tạo kịch bản, giọng đọc và nhận diện phụ đề đều có thể phát sinh phí. `OPENAI_TTS_MODEL` mặc định `gpt-4o-mini-tts`; STT dùng `whisper-1` để lấy mốc thời gian. Cần model được tài khoản cho phép sử dụng.

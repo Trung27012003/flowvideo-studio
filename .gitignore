@@ -11,3 +11,9 @@
 *.user
 work/
 test-results/
+release-package/
+release-files/
+unpacked build/
+
+__pycache__/
+*.pyc

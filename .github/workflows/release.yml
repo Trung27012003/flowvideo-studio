@@ -1,0 +1,192 @@
+name: Build tested release packages
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version (must match package.json)
+        required: true
+        default: '0.17.0'
+permissions:
+  contents: read
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.value }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: src/Studio.Web/package-lock.json
+      - name: Validate release version
+        id: version
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          version = os.environ['RELEASE_VERSION']
+          assert re.fullmatch(r'\d+\.\d+\.\d+', version), 'Invalid version'
+          assert json.load(open('src/Studio.Web/package.json'))['version'] == version
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              out.write('value=' + version + '\n')
+          PY
+      - run: npm ci && npm run build && npm run test:tools
+        working-directory: src/Studio.Web
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-web
+          path: src/Studio.Web/dist/web/browser/
+          retention-days: 1
+  package:
+    needs: frontend
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            rid: linux-x64
+          - os: windows-latest
+            rid: win-x64
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      RELEASE_VERSION: ${{ needs.frontend.outputs.version }}
+      RELEASE_RID: ${{ matrix.rid }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install FFmpeg for Linux package test
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - name: Install FFmpeg for Windows package test
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $zip = Join-Path $env:RUNNER_TEMP 'ffmpeg.zip'
+          Invoke-WebRequest -Uri 'https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-win64-gpl-8.1.zip' -OutFile $zip
+          Expand-Archive $zip (Join-Path $env:RUNNER_TEMP 'ffmpeg-test')
+          $ffmpeg = Get-ChildItem (Join-Path $env:RUNNER_TEMP 'ffmpeg-test') -Recurse -Filter ffmpeg.exe | Select-Object -First 1
+          if (-not $ffmpeg) { throw 'FFmpeg missing from test archive' }
+          $ffmpeg.DirectoryName | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+      - name: Publish self-contained app
+        shell: pwsh
+        run: dotnet publish src/Studio.Api -c Release -r $env:RELEASE_RID --self-contained true -p:PublishSingleFile=false -p:Version=$env:RELEASE_VERSION -o release-package
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-web
+          path: release-package/wwwroot
+      - name: Add launchers and usage guide
+        shell: pwsh
+        run: |
+          Copy-Item packaging/HUONG-DAN.md release-package/
+          Copy-Item (Join-Path $env:DOTNET_ROOT 'LICENSE.txt') release-package/DOTNET-LICENSE.txt
+          Copy-Item (Join-Path $env:DOTNET_ROOT 'ThirdPartyNotices.txt') release-package/DOTNET-THIRD-PARTY-NOTICES.txt
+          if ($env:RELEASE_RID -eq 'win-x64') {
+            Copy-Item packaging/Start-FlowVideo.cmd,packaging/Start-FlowVideo.ps1 release-package/
+          } else {
+            Copy-Item packaging/start-flowvideo.sh release-package/
+            chmod +x release-package/start-flowvideo.sh release-package/Studio.Api
+          }
+      - name: Archive and extract the exact release package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory release-files -Force | Out-Null
+          $name = "FlowVideo-Studio-$env:RELEASE_VERSION-$env:RELEASE_RID"
+          if ($env:RELEASE_RID -eq 'win-x64') {
+            Compress-Archive -Path release-package/* -DestinationPath "release-files/$name.zip"
+            Expand-Archive "release-files/$name.zip" 'unpacked build'
+          } else {
+            tar -czf "release-files/$name.tar.gz" -C release-package .
+            if ($LASTEXITCODE -ne 0) { throw 'tar create failed' }
+            New-Item -ItemType Directory 'unpacked build' -Force | Out-Null
+            tar -xzf "release-files/$name.tar.gz" -C 'unpacked build'
+            if ($LASTEXITCODE -ne 0) { throw 'tar extract failed' }
+          }
+      - name: Test extracted native app and launcher
+        shell: pwsh
+        run: python scripts/package-smoke.py 'unpacked build'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ matrix.rid }}
+          path: release-files/
+          retention-days: 7
+  publish:
+    needs: [frontend, package]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_VERSION: ${{ needs.frontend.outputs.version }}
+      RELEASE_SHA: ${{ github.sha }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require the full main CI suite to pass for this commit
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess, time
+          sha = os.environ['RELEASE_SHA']
+          for attempt in range(60):
+              runs = json.loads(subprocess.check_output(['gh', 'run', 'list', '--workflow', 'ci.yml', '--commit', sha, '--limit', '5', '--json', 'status,conclusion']))
+              if any(r['conclusion'] == 'success' for r in runs):
+                  break
+              if runs and all(r['status'] == 'completed' for r in runs):
+                  raise SystemExit('Main CI failed; release will not be published')
+              time.sleep(10)
+          else:
+              raise SystemExit('No green main CI for this commit')
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: release-*-x64
+          path: release-files
+          merge-multiple: true
+      - name: Write checksums and release notes
+        run: |
+          cd release-files
+          sha256sum *.zip *.tar.gz > SHA256SUMS.txt
+          cd ..
+          cp packaging/HUONG-DAN.md release-files/HUONG-DAN.md
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          version = os.environ['RELEASE_VERSION']
+          sha = os.environ['RELEASE_SHA']
+          notes = f'''## FlowVideo Studio v{version}
+
+          Bản chạy đã có giao diện web và .NET runtime. Không cần SDK, Node.js hoặc npm.
+
+          - **Windows x64:** tải `FlowVideo-Studio-{version}-win-x64.zip`, giải nén rồi bấm đúp **Start-FlowVideo.cmd**.
+          - **Linux x64:** tải `FlowVideo-Studio-{version}-linux-x64.tar.gz`, giải nén rồi chạy `./start-flowvideo.sh`.
+          - **Cần FFmpeg/ffprobe trong PATH.** Windows có thể cài bằng `winget install --id Gyan.FFmpeg --exact`; Ubuntu dùng `sudo apt install ffmpeg fonts-dejavu-core`.
+          - Mở **http://127.0.0.1:5080**. Gói chưa ký số; kiểm tra SHA-256 và nguồn tải nếu hệ điều hành yêu cầu xác minh.
+          - Xem **HUONG-DAN.md** về dữ liệu, nâng cấp, đổi cổng và cấu hình API key. AI tùy chọn có thể tính phí; chức năng cắt ghép chạy offline.
+
+          Đã kiểm tra gói giải nén trên cả Windows và Linux: launcher, giao diện web, SQLite, upload, FFmpeg H.264/loop/chữ Unicode, tải MP4 và QA. Main CI của cùng commit phải xanh trước khi phát hành. Không gửi yêu cầu AI tính phí trong kiểm thử.
+
+          Phiên bản này gồm giao diện trắng dễ sử dụng, bộ ảnh nhân vật và workflow một prompt. [Chi tiết và giới hạn](https://github.com/Trung27012003/flowvideo-studio/blob/{sha}/docs/CHARACTER-VIDEO.md).
+
+          Source commit: `{sha}`.
+          '''
+          Path('release-notes.md').write_text(notes, encoding='utf-8')
+          PY
+      - name: Publish GitHub Release
+        run: |
+          set -e
+          tag="v$RELEASE_VERSION"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag already exists; refusing to overwrite it."
+            exit 1
+          fi
+          gh release create "$tag" release-files/* --target "$RELEASE_SHA" --title "FlowVideo Studio $tag" --notes-file release-notes.md --draft
+          gh release edit "$tag" --draft=false --latest
