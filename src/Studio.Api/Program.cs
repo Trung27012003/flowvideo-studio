@@ -36,6 +36,7 @@ builder
     .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
 builder.Services.AddScoped<StoryPlanProvider>();
 builder.Services.AddHostedService<StoryPlanWorker>();
+builder.Services.AddHostedService<CharacterVideoWorker>();
 var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
@@ -49,6 +50,9 @@ using (var scope = app.Services.CreateScope())
     await ImageFeatures.Upgrade(db);
     await VideoFeatures.Upgrade(db);
     await ProductionWorkflow.Upgrade(db);
+    await CharacterReferences.Upgrade(db);
+    await CharacterVideos.Upgrade(db);
+    await CharacterVideos.Recover(db);
     await WorkspaceWorkflow.Upgrade(db);
     await LibraryTools.Upgrade(db);
     await db
@@ -61,7 +65,7 @@ using (var scope = app.Services.CreateScope())
 app.MapAiBudget();
 app.UseDefaultFiles();
 app.UseStaticFiles();
-app.MapGet("/api/health", () => Results.Ok(new { status = "ok", version = "0.16.0" }));
+app.MapGet("/api/health", () => Results.Ok(new { status = "ok", version = "0.17.0" }));
 app.MapGet(
     "/api/capabilities",
     (IConfiguration c) =>
@@ -478,6 +482,7 @@ app.MapPost(
 app.MapAudio();
 app.MapStoryboard();
 app.MapProfiles();
+app.MapCharacterVideos();
 app.MapProjectBackup();
 app.MapStoryPlans();
 app.MapRenderQuality();

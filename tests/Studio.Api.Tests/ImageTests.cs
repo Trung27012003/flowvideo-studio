@@ -183,7 +183,7 @@ public sealed class ImageTests
                         DocumentVersion = 1,
                         Prompt = "Old failure",
                         Fingerprint = Guid.NewGuid().ToString(),
-                        Model = "gpt-image-1",
+                        Model = "gpt-image-1.5",
                         Size = "1024x1536",
                         Status = "Failed",
                         CreatedAt = DateTime.UtcNow.AddDays(-2),
@@ -216,7 +216,7 @@ public sealed class ImageTests
         );
         Assert.Equal(0, visible.GetProperty("used").GetInt32());
         Assert.Equal(1, fake.Calls);
-        Assert.Contains("\"model\":\"gpt-image-1\"", fake.Body);
+        Assert.Contains("\"model\":\"gpt-image-1.5\"", fake.Body);
         Assert.Contains("\"size\":\"1024x1536\"", fake.Body);
         Assert.Contains("\"quality\":\"low\"", fake.Body);
         Assert.Contains("\"n\":1", fake.Body);
@@ -362,7 +362,7 @@ public sealed class ImageTests
                         DocumentVersion = 1,
                         Prompt = "Ảnh thử",
                         Fingerprint = id.ToString(),
-                        Model = "gpt-image-1",
+                        Model = "gpt-image-1.5",
                         Size = "1024x1536",
                         Status = status,
                     }

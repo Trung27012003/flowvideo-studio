@@ -1,4 +1,4 @@
-import { Component, input, output, signal, effect } from '@angular/core';
+import { Component, input, output, signal, effect, inject, ElementRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 export interface ProfileContent {
   name: string;
@@ -12,6 +12,7 @@ export interface ProfileContent {
   props: string;
   notes: string;
   referenceId: string | null;
+  referenceIds?: string[] | null;
 }
 export interface ProfileSnapshot {
   id: string;
@@ -39,6 +40,7 @@ const blank = (): ProfileContent => ({
   props: '',
   notes: '',
   referenceId: null,
+  referenceIds: [],
 });
 @Component({
   selector: 'app-creative-workspace',
@@ -105,16 +107,36 @@ const blank = (): ProfileContent => ({
                 (ngModelChange)="setField(field.key, $event)"
             /></label>
           }
-          <label
-            >Ảnh tham chiếu hồ sơ<select [(ngModel)]="content.referenceId">
-              <option [ngValue]="null">Không có</option>
-              @for (a of assets(); track a.id) {
-                @if (a.kind === 'image') {
-                  <option [value]="a.id">{{ a.name }}</option>
-                }
+          <fieldset class="photo-gallery">
+            <legend>Ảnh tham chiếu · chọn tối đa 3 ảnh mỗi hồ sơ</legend>
+            @for (a of assets(); track a.id) {
+              @if (a.kind === 'image') {
+                <label class="photo-choice"
+                  ><input
+                    type="checkbox"
+                    [checked]="photoIds().includes(a.id)"
+                    (change)="togglePhoto(a.id)"
+                    [disabled]="!photoIds().includes(a.id) && photoIds().length >= 3"
+                    [attr.aria-label]="'Dùng ảnh nhân vật ' + a.name"
+                  /><img [src]="'/api/assets/' + a.id + '/file'" alt="" loading="lazy" /><span>{{
+                    a.name
+                  }}</span></label
+                >
               }
-            </select></label
-          >
+            }
+            <label
+              >Thêm ảnh nhân vật từ máy<input
+                type="file"
+                multiple
+                accept=".png,.jpg,.jpeg"
+                aria-label="Thêm ảnh nhân vật"
+                (change)="uploadPhotos($event)"
+            /></label>
+            <p>
+              Ảnh chính diện, nghiêng và toàn thân của cùng một người. Tối đa 10 MiB/ảnh. Ảnh nhân
+              vật trong cảnh sẽ tự gửi làm tham chiếu khi tạo ảnh/video AI.
+            </p>
+          </fieldset>
           <button (click)="saveProfile()" [disabled]="!content.name.trim()">
             {{ editing ? 'Cập nhật hồ sơ' : 'Tạo hồ sơ' }}</button
           ><button (click)="clear()">Hồ sơ mới</button>
@@ -128,8 +150,8 @@ const blank = (): ProfileContent => ({
           /></label>
           <p>
             Gói JSON không mang ảnh. Hồ sơ được chụp vào từng cảnh khi gắn; sửa/xóa thư viện không
-            thay bản chụp. Mô tả được thêm vào prompt, không bảo đảm AI giữ khuôn mặt hoặc giọng;
-            ảnh hồ sơ không tự gửi sang engine.
+            thay bản chụp. Mô tả và bộ ảnh nhân vật được gửi sang AI khi tạo cảnh. Không bảo đảm
+            tuyệt đối khuôn mặt hoặc giọng; hãy kiểm tra kết quả.
           </p>
           <label
             >Cảnh nhận hồ sơ<select aria-label="Cảnh nhận hồ sơ" [(ngModel)]="sceneId">
@@ -276,6 +298,34 @@ const blank = (): ProfileContent => ({
         display: block;
         margin: 1rem 0;
       }
+      .photo-gallery {
+        width: 100%;
+        border: 1px solid #dbe3ee;
+        padding: 12px;
+        border-radius: 10px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+        gap: 10px;
+      }
+      .photo-choice {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+      }
+      .photo-choice img {
+        width: 48px;
+        height: 48px;
+        object-fit: cover;
+        border-radius: 8px;
+      }
+      .photo-choice span {
+        overflow-wrap: anywhere;
+      }
+      .photo-choice input {
+        width: 20px !important;
+      }
       .panel {
         padding: 1rem;
         border: 1px solid #dbe3ee;
@@ -339,6 +389,66 @@ const blank = (): ProfileContent => ({
   ],
 })
 export class CreativeWorkspace {
+  private host = inject(ElementRef<HTMLElement>);
+  assetsAdded = output<{
+    projectId: string;
+    assets: { id: string; name: string; kind: string }[];
+  }>();
+  openProfiles() {
+    const top = this.host.nativeElement.querySelector('details');
+    if (top) top.open = true;
+    const library = this.host.nativeElement.querySelectorAll('details')[1];
+    if (library) library.open = true;
+    this.host.nativeElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  photoIds() {
+    return [
+      ...new Set(
+        [this.content.referenceId, ...(this.content.referenceIds ?? [])].filter(
+          (id): id is string => !!id,
+        ),
+      ),
+    ];
+  }
+  togglePhoto(id: string) {
+    const ids = this.photoIds();
+    this.content = {
+      ...this.content,
+      referenceId: null,
+      referenceIds: ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id].slice(0, 3),
+    };
+  }
+  async uploadPhotos(event: Event) {
+    const input = event.target as HTMLInputElement,
+      files = Array.from(input.files ?? []);
+    input.value = '';
+    if (!files.length) return;
+    const projectId = this.projectId();
+    await this.run(async () => {
+      if (
+        files.length + this.photoIds().length > 3 ||
+        files.some((f) => !/\.(png|jpe?g)$/i.test(f.name) || f.size > 10 * 1024 * 1024)
+      )
+        throw new Error(
+          'Chọn tối đa 3 ảnh PNG/JPEG, mỗi ảnh tối đa 10 MiB. Bỏ chọn ảnh cũ nếu đã đủ.',
+        );
+      for (const file of files) {
+        const form = new FormData();
+        form.append('file', file);
+        const response = await fetch('/api/projects/' + projectId + '/assets', {
+          method: 'POST',
+          body: form,
+        });
+        const asset = await response.json();
+        if (!response.ok) throw new Error(asset.error || 'Không tải được ảnh.');
+        this.assetsAdded.emit({ projectId, assets: [asset] });
+        if (projectId === this.projectId()) this.togglePhoto(asset.id);
+      }
+      if (projectId === this.projectId())
+        this.notice.set('Đã tải ảnh. Bấm Tạo/Cập nhật hồ sơ để lưu bộ ảnh.');
+    });
+  }
+
   projectId = input('');
   assets = input<{ id: string; kind: string; name: string }[]>([]);
   scenes = input<{ id: string; title: string }[]>([]);

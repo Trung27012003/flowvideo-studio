@@ -123,10 +123,15 @@ async function waitForJobs(page, project, predicate) {
     await page.getByRole("button", { name: "＋ Tạo dự án" }).click();
     await page.getByRole("heading", { name: "2. Chỉnh video" }).waitFor();
     await page.waitForFunction(
-      () => !document.querySelector("input[type=file][multiple]")?.disabled,
+      () =>
+        !document.querySelector(
+          "input[type=file][multiple]:not([aria-label='Thêm ảnh nhân vật'])",
+        )?.disabled,
     );
     await page
-      .locator("input[type=file][multiple]")
+      .locator(
+        "input[type=file][multiple]:not([aria-label='Thêm ảnh nhân vật'])",
+      )
       .setInputFiles([clip, subtitle]);
     await page
       .getByRole("status")
@@ -215,9 +220,16 @@ async function waitForJobs(page, project, predicate) {
       tone,
     ]);
     await page.waitForFunction(
-      () => !document.querySelector("input[type=file][multiple]")?.disabled,
+      () =>
+        !document.querySelector(
+          "input[type=file][multiple]:not([aria-label='Thêm ảnh nhân vật'])",
+        )?.disabled,
     );
-    await page.locator("input[type=file][multiple]").setInputFiles(tone);
+    await page
+      .locator(
+        "input[type=file][multiple]:not([aria-label='Thêm ảnh nhân vật'])",
+      )
+      .setInputFiles(tone);
     await page
       .getByRole("status")
       .filter({ hasText: "Đã nhập 1 file" })
@@ -774,9 +786,16 @@ async function waitForJobs(page, project, predicate) {
       .getByRole("button", { name: "Ảnh và video", exact: true })
       .click();
     await page.waitForFunction(
-      () => !document.querySelector("input[type=file][multiple]")?.disabled,
+      () =>
+        !document.querySelector(
+          "input[type=file][multiple]:not([aria-label='Thêm ảnh nhân vật'])",
+        )?.disabled,
     );
-    await page.locator("input[type=file][multiple]").setInputFiles(clip);
+    await page
+      .locator(
+        "input[type=file][multiple]:not([aria-label='Thêm ảnh nhân vật'])",
+      )
+      .setInputFiles(clip);
     await page
       .getByRole("button", { name: "Xem trước sample.mp4", exact: true })
       .waitFor();
@@ -936,9 +955,16 @@ async function waitForJobs(page, project, predicate) {
       mux,
     ]);
     await page.waitForFunction(
-      () => !document.querySelector("input[type=file][multiple]")?.disabled,
+      () =>
+        !document.querySelector(
+          "input[type=file][multiple]:not([aria-label='Thêm ảnh nhân vật'])",
+        )?.disabled,
     );
-    await page.locator("input[type=file][multiple]").setInputFiles(mux);
+    await page
+      .locator(
+        "input[type=file][multiple]:not([aria-label='Thêm ảnh nhân vật'])",
+      )
+      .setInputFiles(mux);
     await page
       .getByRole("button", { name: "Xem trước v08-source.mp4", exact: true })
       .click();
@@ -1671,9 +1697,16 @@ async function waitForJobs(page, project, predicate) {
       .click();
     await page.getByRole("button", { name: "Xóa bộ lọc", exact: true }).click();
     await page.waitForFunction(
-      () => !document.querySelector("input[type=file][multiple]")?.disabled,
+      () =>
+        !document.querySelector(
+          "input[type=file][multiple]:not([aria-label='Thêm ảnh nhân vật'])",
+        )?.disabled,
     );
-    await page.locator("input[type=file][multiple]").setInputFiles(clip);
+    await page
+      .locator(
+        "input[type=file][multiple]:not([aria-label='Thêm ảnh nhân vật'])",
+      )
+      .setInputFiles(clip);
     await page
       .getByRole("button", { name: "Xem trước sample.mp4", exact: true })
       .waitFor();
@@ -2816,6 +2849,7 @@ async function waitForJobs(page, project, predicate) {
     );
 
     await require("./usability-browser.cjs")(page, root);
+    await require("./character-browser.cjs")(page, root, temp, waitForJobs);
 
     await page.evaluate(() => scrollTo(0, 0));
     await page.screenshot({

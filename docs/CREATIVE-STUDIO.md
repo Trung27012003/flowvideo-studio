@@ -17,7 +17,7 @@ Bản này thêm năm nhóm vào cùng ứng dụng Angular + .NET + FFmpeg hi�
 - Bối cảnh: tên, mô tả, thời tiết, thời điểm, ánh sáng, đạo cụ, ghi chú và ảnh tham chiếu.
 - Mỗi cảnh gắn tối đa hai nhân vật, một bối cảnh và trạng thái nhân vật riêng. Lưu nguyên nội dung + ID + version vào cảnh, không tra lại bản mới nhất khi render hoặc chạy AI. Sửa/xóa thư viện giữ nguyên cảnh đã gắn; gắn lại nếu muốn dùng phiên bản mới.
 - Mô tả liên quan được thêm vào prompt ảnh/video, kể cả workflow. Ghi chú sản xuất không gửi vào prompt. Prompt tổng hợp giới hạn 4.000 ký tự.
-- Ảnh phải thuộc cùng dự án. Ảnh trong hồ sơ dùng để quản lý và tham khảo; **chưa tự động gửi ảnh đó cho engine**, chưa giữ nhận diện khuôn mặt bằng embedding/LoRA. Mô tả giọng không tự thay giọng TTS; vẫn chọn giọng trong phần lồng tiếng.
+- Ảnh phải thuộc cùng dự án. Ảnh trong hồ sơ dùng để quản lý và tham khảo; **v0.17 tự gửi bộ ảnh của nhân vật vào tạo ảnh/video**, chưa giữ nhận diện khuôn mặt bằng embedding/LoRA. Xem [workflow nhân vật](CHARACTER-VIDEO.md). Mô tả giọng không tự thay giọng TTS; vẫn chọn giọng trong phần lồng tiếng.
 - Xuất/nhập gói `flowvideo.profiles` schema 1 để tái sử dụng mô tả. Gói JSON bỏ ảnh và cấp ID mới khi nhập. Import nguyên gói kiểm tra giới hạn trước khi lưu.
 - Nhân bản dự án sao chép hồ sơ và ánh xạ lại các ảnh liên quan. Import storyboard JSON giữ mô tả chụp nhưng bỏ liên kết ảnh/logo; ZIP backup giữ đầy đủ các file đó.
 
@@ -63,7 +63,7 @@ Giới hạn trên toàn vòng đời dự án: trên 0 đến 10.000 USD; giá 
 
 ## Backup và khôi phục dự án
 
-ZIP `flowvideo.project` schema 1 gồm storyboard đã lưu, toàn bộ media đã đăng ký, favorite/tag/note, thư viện hồ sơ, tối đa 20 checkpoint + 20 preset. Manifest chứa byte count và SHA-256 của từng media.
+ZIP `flowvideo.project` schema 2 từ v0.17 (vẫn khôi phục schema 1) gồm storyboard đã lưu, toàn bộ media đã đăng ký, favorite/tag/note, thư viện hồ sơ, tối đa 20 checkpoint + 20 preset. Manifest chứa byte count và SHA-256 của từng media.
 
 Giới hạn: 100 media, tổng media 240 MiB, manifest 2 MiB, ZIP upload 243 MiB, 50 hồ sơ. File xuất dùng no-compression để giảm CPU. API kiểm tra file nguồn trước khi tạo backup; dữ liệu danh mục được đọc trong transaction.
 

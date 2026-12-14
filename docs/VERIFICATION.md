@@ -1,4 +1,4 @@
-# Kiểm chứng bản v0.16
+# Kiểm chứng bản v0.17
 
 Đã chạy trong môi trường Linux với .NET SDK 10.0.403, Node.js 24 và FFmpeg:
 
@@ -156,3 +156,16 @@ Nguồn và mức giới hạn QA: [STORY-ARCHITECT](STORY-ARCHITECT.md).
 Ngày 20/11/2026: Angular production build, 142 test .NET, 22 test Node và Playwright regression v0.7–v0.15 đã qua với tên menu mới. Các kiểm tra v0.16 xác nhận nền thẻ trắng/color-scheme light, thứ tự nội dung trước thiết lập, tiêu điểm upload/điều hướng, menu có nhãn và nút chính trong viewport ở 320/390/768/1440 px; không tràn ngang hoặc có page errors. Luồng cắt, ghép, xem/tải video, sắp xếp cảnh, AI contract mô phỏng, backup/khôi phục và QA tiếp tục chạy thực tế như trước. Không gửi yêu cầu AI tính phí.
 
 [Ảnh giao diện và cách dùng](WHITE-WORKSPACE.md). Không tăng budget CSS; tách stylesheet theo bố cục workspace. Chỉ theme của ứng dụng thay đổi, giá trị màu chữ/phụ đề xuất ra video được giữ nguyên.
+
+## v0.17 — ảnh nhân vật và workflow một prompt
+
+Ngày 14/12/2026: **158 test .NET (thêm 16), 22 test Node**, Angular production build, smoke FFmpeg và browser regression v0.7–v0.17 đã qua. Không gửi yêu cầu AI tính phí.
+
+- Native Gemini payload có đúng 6 ảnh PNG và bytes/MIME/thứ tự phù hợp với từng nhân vật; test dùng hai bộ ảnh khác màu để phát hiện nhầm/tráo bộ ảnh. Phân vai mỗi cảnh chỉ lấy đúng người, từ chối mã cast tự bịa trước khi gửi video.
+- OpenAI Image Edits multipart `image[]` chứa bytes thật và prompt gắn tên với chỉ số ảnh; cache có thứ tự ảnh, giữ tương thích khóa một ảnh riêng cũ.
+- Một prompt chạy qua provider HTTP mô phỏng, native video fixture thật, TTS, ghép MP4/AAC/SRT và QA. Cảnh giữ thời lượng cơ sở, lời/caption đúng mốc; ProjectDocument không bị sửa.
+- Review chặn video trước approve; sửa hồ sơ sau intake không thay snapshot. Hủy khi đang phân cảnh không xếp lại video dù HTTP hoàn tất. Lỗi/Unknown/idempotency, hai request đồng thời, quota/budget nguyên batch và thiếu key không có công việc rác hoặc replay.
+- Backup schema 2 remap đủ ảnh và restore schema 1; cancel muộn không ghi đè trạng thái production đã hoàn tất.
+- Browser dùng upload 6 ảnh/profile/quote thật, chọn 2 nhân vật, tạo/duyệt/hủy theo REST UI mô phỏng, tải MP4 thật, không tràn 390 px. Trình duyệt không có page errors; các kiểm tra 320/390/768/1440 px trước đó tiếp tục chạy.
+
+Đây là kiểm chứng luồng và hợp đồng API, không phải kết quả đánh giá giữ khuôn mặt của provider thực tế. [Hướng dẫn, giới hạn, nguồn chính thức](CHARACTER-VIDEO.md).

@@ -25,36 +25,33 @@ public sealed class VideoProvider(IHttpClientFactory clients, IConfiguration con
         if (string.IsNullOrWhiteSpace(key))
             throw new VideoFailure("Chưa có GEMINI_API_KEY; không gửi yêu cầu.");
         object input = job.Prompt;
-        if (job.ReferenceId is Guid referenceId)
+        var ids = CharacterReferences.Combine(
+            job.ReferenceId,
+            CharacterReferences.Parse(job.ReferenceIdsJson)
+        );
+        if (ids.Length > 0)
         {
-            var asset = await db
-                .Assets.AsNoTracking()
-                .FirstOrDefaultAsync(
-                    a => a.Id == referenceId && a.ProjectId == job.ProjectId && a.Kind == "image",
-                    ct
-                );
-            if (asset is null || !File.Exists(store.AssetPath(asset)))
-                throw new VideoFailure("Ảnh tham chiếu không còn; chưa gửi yêu cầu.");
-            var path = store.AssetPath(asset);
-            if (new FileInfo(path).Length > 10 * 1024 * 1024)
-                throw new VideoFailure("Ảnh tham chiếu vượt 10 MiB; chưa gửi yêu cầu.");
-            var bytes = await File.ReadAllBytesAsync(path, ct);
-            var png =
-                bytes.Length > 8
-                && bytes.AsSpan(0, 8).SequenceEqual(new byte[] { 137, 80, 78, 71, 13, 10, 26, 10 });
-            var jpeg = bytes.Length > 3 && bytes[0] == 255 && bytes[1] == 216 && bytes[2] == 255;
-            if (!png && !jpeg)
-                throw new VideoFailure("Ảnh tham chiếu phải là PNG/JPEG hợp lệ; chưa gửi yêu cầu.");
-            input = new object[]
+            ReferenceImage[] images;
+            try
             {
-                new
-                {
-                    type = "image",
-                    mime_type = png ? "image/png" : "image/jpeg",
-                    data = Convert.ToBase64String(bytes),
-                },
-                new { type = "text", text = job.Prompt },
-            };
+                images = await CharacterReferences.Load(job.ProjectId, ids, db, store, ct);
+            }
+            catch (ProductionError e)
+            {
+                throw new VideoFailure(e.Message);
+            }
+            input = images
+                .Select(img =>
+                    (object)
+                        new
+                        {
+                            type = "image",
+                            mime_type = img.Mime,
+                            data = Convert.ToBase64String(img.Bytes),
+                        }
+                )
+                .Append(new { type = "text", text = job.Prompt })
+                .ToArray();
         }
         using var request = new HttpRequestMessage(
             HttpMethod.Post,

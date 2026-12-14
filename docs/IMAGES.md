@@ -16,7 +16,7 @@ Kết quả ở **Ảnh AI của dự án** và Thư viện. Bấm **Dùng ảnh
 
 ```bash
 export OPENAI_API_KEY='your-key'
-export OPENAI_IMAGE_MODEL='gpt-image-1'
+export OPENAI_IMAGE_MODEL='gpt-image-1.5'
 export IMAGE_DAILY_LIMIT='10'
 ```
 
@@ -47,3 +47,5 @@ Worker xử lý một ảnh mỗi lần; chưa có hủy/pause hoặc tự thu h
 Test provider dùng HTTP handler mô phỏng; PNG được tạo bằng FFmpeg, kiểm tra/giải mã và đưa qua render thật. Browser test mô phỏng trạng thái ảnh, còn lưu project/media và render dùng backend thật. Chưa gọi OpenAI bằng key thật để kiểm chứng chất lượng hay quyền model.
 
 Dừng backend và sao lưu data trước khi nâng cấp. v0.5 thêm bảng/index ImageGenerations bằng lệnh idempotent, giữ project, asset, job và storyboard cũ. Không chia sẻ app lên Internet khi chưa có authentication như giới hạn bản local trong README.
+
+Từ v0.17, ảnh nhân vật trong snapshot cảnh dùng multipart Image Edits; cache bao gồm thứ tự ảnh. [Giới hạn và cách dùng](CHARACTER-VIDEO.md).

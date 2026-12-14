@@ -11,6 +11,7 @@ public class VideoGeneration
     public int DocumentVersion { get; set; }
     public string Prompt { get; set; } = "";
     public string Fingerprint { get; set; } = "";
+    public string ReferenceIdsJson { get; set; } = "[]";
     public string Model { get; set; } = "";
     public string Size { get; set; } = "";
     public string Quality { get; set; } = "720p";
@@ -195,6 +196,18 @@ public static class VideoFeatures
                             );
                     }
                     var size = doc.Ratio;
+                    var references = CharacterReferences.Combine(
+                        req.ReferenceId,
+                        CharacterReferences.From(scene)
+                    );
+                    try
+                    {
+                        await CharacterReferences.Load(id, references, db, store, ct);
+                    }
+                    catch (ProductionError e)
+                    {
+                        return Results.BadRequest(new { error = e.Message });
+                    }
                     var fingerprint = GenerationKeys.Video(
                         req.SceneId,
                         SceneDirection.VisualPrompt(scene),
@@ -202,7 +215,8 @@ public static class VideoFeatures
                         size,
                         req.Resolution,
                         req.Seconds,
-                        req.ReferenceId
+                        req.ReferenceId,
+                        references
                     );
                     var cached = await db
                         .VideoGenerations.AsNoTracking()
@@ -261,6 +275,7 @@ public static class VideoFeatures
                         DocumentVersion = req.Version,
                         Prompt = SceneDirection.VisualPrompt(scene),
                         Fingerprint = fingerprint,
+                        ReferenceIdsJson = CharacterReferences.Key(references),
                         Model = model,
                         Size = size,
                         Quality = req.Resolution,
@@ -345,6 +360,7 @@ public static class VideoFeatures
             row.Quality,
             row.Seconds,
             row.ReferenceId,
+            referenceIds = CharacterReferences.Parse(row.ReferenceIdsJson),
             row.CreatedAt,
             row.UpdatedAt,
         };

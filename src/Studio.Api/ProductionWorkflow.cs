@@ -29,7 +29,8 @@ public record ProductionRequest(
     double Padding = .15,
     int VideoSeconds = 5,
     string VideoResolution = "720p",
-    bool FromScript = false
+    bool FromScript = false,
+    bool PreserveSceneDuration = false
 );
 
 public record ProductionStep(
@@ -269,11 +270,20 @@ public static class ProductionWorkflow
                     throw new ProductionError("Cảnh cần prompt để tạo tư liệu AI.");
                 provider = req.Media;
                 var prompt = SceneDirection.VisualPrompt(scene);
+                var references = CharacterReferences.From(scene);
+                await CharacterReferences.Load(projectId, references, db, store, ct);
                 if (provider == "images")
                 {
-                    var model = config["OPENAI_IMAGE_MODEL"] ?? "gpt-image-1";
+                    var model = config["OPENAI_IMAGE_MODEL"] ?? "gpt-image-1.5";
                     var size = doc.Ratio == "16:9" ? "1536x1024" : "1024x1536";
-                    var key = GenerationKeys.Image(scene.Id, prompt, model, size, "low");
+                    var key = GenerationKeys.Image(
+                        scene.Id,
+                        prompt,
+                        model,
+                        size,
+                        "low",
+                        references
+                    );
                     var cached = await db
                         .ImageGenerations.AsNoTracking()
                         .Where(x =>
@@ -312,6 +322,7 @@ public static class ProductionWorkflow
                             DocumentVersion = req.Version,
                             Prompt = prompt,
                             Fingerprint = key,
+                            ReferenceIdsJson = CharacterReferences.Key(references),
                             Model = model,
                             Size = size,
                         };
@@ -330,7 +341,8 @@ public static class ProductionWorkflow
                         doc.Ratio,
                         req.VideoResolution,
                         req.VideoSeconds,
-                        null
+                        null,
+                        references
                     );
                     var cached = await db
                         .VideoGenerations.AsNoTracking()
@@ -370,6 +382,7 @@ public static class ProductionWorkflow
                             DocumentVersion = req.Version,
                             Prompt = prompt,
                             Fingerprint = key,
+                            ReferenceIdsJson = CharacterReferences.Key(references),
                             Model = model,
                             Size = doc.Ratio,
                             Quality = req.VideoResolution,

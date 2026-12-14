@@ -12,7 +12,12 @@ public sealed class ImageFailure(string message, bool unknown = false, string? p
 
 public record ImageResult(byte[] Png, string? ProviderId);
 
-public class ImageProvider(IHttpClientFactory clients, IConfiguration config)
+public class ImageProvider(
+    IHttpClientFactory clients,
+    IConfiguration config,
+    StudioDb db,
+    Storage store
+)
 {
     public async Task<ImageResult> Generate(ImageGeneration job, CancellationToken ct)
     {
@@ -21,22 +26,61 @@ public class ImageProvider(IHttpClientFactory clients, IConfiguration config)
             throw new ImageFailure("Chưa có API key; không gửi yêu cầu.");
         using var deadline = CancellationTokenSource.CreateLinkedTokenSource(ct);
         deadline.CancelAfter(TimeSpan.FromSeconds(90));
+        var referenceIds = CharacterReferences.Parse(job.ReferenceIdsJson);
+        ReferenceImage[] references;
+        try
+        {
+            references = await CharacterReferences.Load(job.ProjectId, referenceIds, db, store, ct);
+        }
+        catch (ProductionError e)
+        {
+            throw new ImageFailure(e.Message);
+        }
         using var request = new HttpRequestMessage(
             HttpMethod.Post,
-            "https://api.openai.com/v1/images/generations"
+            referenceIds.Length > 0
+                ? "https://api.openai.com/v1/images/edits"
+                : "https://api.openai.com/v1/images/generations"
         );
         request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", key);
-        request.Content = JsonContent.Create(
-            new
+        if (references.Length == 0)
+            request.Content = JsonContent.Create(
+                new
+                {
+                    model = job.Model,
+                    prompt = job.Prompt,
+                    n = 1,
+                    size = job.Size,
+                    quality = job.Quality,
+                    output_format = "png",
+                }
+            );
+        else
+        {
+            var form = new MultipartFormDataContent();
+            form.Add(new StringContent(job.Model), "model");
+            form.Add(new StringContent(job.Prompt), "prompt");
+            form.Add(new StringContent("1"), "n");
+            form.Add(new StringContent(job.Size), "size");
+            form.Add(new StringContent(job.Quality), "quality");
+            form.Add(new StringContent("png"), "output_format");
+            if (job.Model == "gpt-image-1.5")
+                form.Add(new StringContent("high"), "input_fidelity");
+            for (var i = 0; i < references.Length; i++)
             {
-                model = job.Model,
-                prompt = job.Prompt,
-                n = 1,
-                size = job.Size,
-                quality = job.Quality,
-                output_format = "png",
+                var reference = references[i];
+                var content = new ByteArrayContent(reference.Bytes);
+                content.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue(
+                    reference.Mime
+                );
+                form.Add(
+                    content,
+                    "image[]",
+                    $"reference-{i + 1}" + (reference.Mime == "image/png" ? ".png" : ".jpg")
+                );
             }
-        );
+            request.Content = form;
+        }
         string? providerId = null;
         try
         {

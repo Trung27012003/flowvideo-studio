@@ -367,15 +367,11 @@ public static class WorkspaceTools
                                 Kind = profile.Kind,
                                 Version = profile.Version,
                                 ContentJson = JsonSerializer.Serialize(
-                                    CreativeProfiles.Snapshot(profile).Content with
-                                    {
-                                        ReferenceId = CreativeProfiles
-                                            .Snapshot(profile)
-                                            .Content.ReferenceId
-                                            is Guid refId
-                                            ? map.GetValueOrDefault(refId)
-                                            : null,
-                                    },
+                                    CreativeProfiles
+                                        .Snapshot(profile)
+                                        .Content.Remap(refId =>
+                                            map.TryGetValue(refId, out var mapped) ? mapped : null
+                                        ),
                                     CreativeProfiles.Web
                                 ),
                             }

@@ -16,18 +16,21 @@ public static class GenerationKeys
         string prompt,
         string model,
         string size,
-        string quality
+        string quality,
+        Guid[]? referenceIds = null
     ) =>
-        Hash(
-            new
-            {
-                sceneId,
-                prompt,
-                model,
-                size,
-                quality,
-            }
-        );
+        referenceIds is { Length: > 0 }
+            ? Hash(new { key = Image(sceneId, prompt, model, size, quality), referenceIds })
+            : Hash(
+                new
+                {
+                    sceneId,
+                    prompt,
+                    model,
+                    size,
+                    quality,
+                }
+            );
 
     public static string Video(
         Guid sceneId,
@@ -36,18 +39,30 @@ public static class GenerationKeys
         string size,
         string quality,
         int seconds,
-        Guid? referenceId
+        Guid? referenceId,
+        Guid[]? referenceIds = null
     ) =>
-        Hash(
-            new
-            {
-                sceneId,
-                prompt,
-                model,
-                size,
-                quality,
-                seconds,
-                referenceId,
-            }
-        );
+        referenceIds is { Length: > 0 }
+        && !(
+            referenceId.HasValue && referenceIds.Length == 1 && referenceIds[0] == referenceId.Value
+        )
+            ? Hash(
+                new
+                {
+                    key = Video(sceneId, prompt, model, size, quality, seconds, referenceId),
+                    referenceIds,
+                }
+            )
+            : Hash(
+                new
+                {
+                    sceneId,
+                    prompt,
+                    model,
+                    size,
+                    quality,
+                    seconds,
+                    referenceId,
+                }
+            );
 }

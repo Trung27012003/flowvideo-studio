@@ -69,6 +69,7 @@ public record ScriptRequest(string Idea, Guid? ProjectId = null);
 
 public class StudioDb(DbContextOptions<StudioDb> options) : DbContext(options)
 {
+    public DbSet<CharacterVideoRun> CharacterVideoRuns => Set<CharacterVideoRun>();
     public DbSet<ProjectBudget> ProjectBudgets => Set<ProjectBudget>();
     public DbSet<BudgetEntry> BudgetEntries => Set<BudgetEntry>();
     public DbSet<CreativeProfile> CreativeProfiles => Set<CreativeProfile>();
@@ -101,6 +102,8 @@ public class StudioDb(DbContextOptions<StudioDb> options) : DbContext(options)
             .HasOne<RenderJob>()
             .WithOne()
             .HasForeignKey<RenderQaReport>(x => x.JobId);
+        b.Entity<CharacterVideoRun>().HasOne<Project>().WithMany().HasForeignKey(x => x.ProjectId);
+        b.Entity<CharacterVideoRun>().HasIndex(x => new { x.ProjectId, x.CreatedAt });
         b.Entity<ProjectBudget>().HasKey(x => x.ProjectId);
         b.Entity<ProjectBudget>()
             .HasOne<Project>()

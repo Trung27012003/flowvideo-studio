@@ -181,3 +181,12 @@ Thời gian là dự trù cho một dev làm tập trung, cần điều chỉnh 
 - [x] Menu tiếng Việt có chữ trên điện thoại, thu gọn công cụ bổ sung/quản lý dự án.
 - [x] Playwright kiểm tra 320/390/768/1440 px và các luồng thực tế cũ.
 - [x] [Hướng dẫn và ảnh](WHITE-WORKSPACE.md).
+
+## V0.17 — ảnh nhân vật và một prompt
+
+- [x] Bộ 1–3 ảnh/hồ sơ, tối đa 2 nhân vật/6 ảnh; tự gửi ảnh cho cảnh thông thường và workflow.
+- [x] Multipart image edits, Gemini native nhiều ảnh, cache/scope/size và ánh xạ ảnh khi clone/backup.
+- [x] Một prompt → cast theo cảnh → video → giọng/sub → render; duyệt plan tùy chọn.
+- [x] Giữ quota/budget nguyên tử, idempotency, snapshot, cancel/Unknown không replay, kiểm thử payload và media thật.
+- [x] [Hướng dẫn](CHARACTER-VIDEO.md).
+- [ ] Đánh giá giữ mặt bằng key thật; phát hiện/tráo mặt tự động, LoRA, tự tạo lại cảnh lỗi, hơn 2 nhân vật và giọng riêng từng người.

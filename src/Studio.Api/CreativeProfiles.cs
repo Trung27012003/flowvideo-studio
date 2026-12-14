@@ -14,11 +14,26 @@ public record ProfileContent(
     string Lighting = "",
     string Props = "",
     string Notes = "",
-    Guid? ReferenceId = null
+    Guid? ReferenceId = null,
+    Guid[]? ReferenceIds = null
 )
 {
+    public Guid[] Images() =>
+        new[] { ReferenceId }.OfType<Guid>().Concat(ReferenceIds ?? []).Distinct().ToArray();
+
+    public ProfileContent Remap(Func<Guid, Guid?> map) =>
+        this with
+        {
+            ReferenceId = ReferenceId is Guid id ? map(id) : null,
+            ReferenceIds = ReferenceIds?.Select(map).OfType<Guid>().Distinct().ToArray(),
+        };
+
     public bool Valid() =>
-        !string.IsNullOrWhiteSpace(Name)
+        Images().Length <= 3
+        && (ReferenceIds ?? []).Length <= 3
+        && (ReferenceIds ?? []).Distinct().Count() == (ReferenceIds ?? []).Length
+        && Images().All(id => id != Guid.Empty)
+        && !string.IsNullOrWhiteSpace(Name)
         && Name.Length <= 120
         && Description is not null
         && Description.Length <= 1000
@@ -95,10 +110,7 @@ public record SceneContinuity(
             p with
             {
                 Id = profiles?.Invoke(p.Id) ?? p.Id,
-                Content = p.Content with
-                {
-                    ReferenceId = p.Content.ReferenceId is Guid id ? assets(id) : null,
-                },
+                Content = p.Content.Remap(assets),
             };
         return value with
         {
@@ -156,11 +168,10 @@ public static class CreativeProfiles
         StudioDb db,
         CancellationToken ct
     ) =>
-        content.ReferenceId is not Guid id
-        || await db.Assets.AnyAsync(
-            a => a.Id == id && a.ProjectId == project && a.Kind == "image",
+        await db.Assets.CountAsync(
+            a => a.ProjectId == project && a.Kind == "image" && content.Images().Contains(a.Id),
             ct
-        );
+        ) == content.Images().Length;
 
     public static void MapProfiles(this WebApplication app)
     {
@@ -324,6 +335,7 @@ public static class CreativeProfiles
                                 Snapshot(p).Content with
                                 {
                                     ReferenceId = null,
+                                    ReferenceIds = null,
                                 }
                             ))
                             .ToArray()
@@ -367,6 +379,7 @@ public static class CreativeProfiles
                                 p.Content with
                                 {
                                     ReferenceId = null,
+                                    ReferenceIds = null,
                                 },
                                 Web
                             ),

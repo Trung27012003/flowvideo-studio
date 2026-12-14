@@ -300,8 +300,7 @@ public static class Storyboard
             return "Chọn ảnh/video cho tất cả các cảnh trước khi dựng.";
         var refs = doc
             .Scenes.SelectMany(s => s.Continuity?.Items() ?? [])
-            .Select(p => p.Content.ReferenceId)
-            .OfType<Guid>()
+            .SelectMany(p => p.Content.Images())
             .Distinct()
             .ToArray();
         if (

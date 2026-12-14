@@ -95,10 +95,8 @@ public static class ProjectBackup
                     {
                         Id = Guid.NewGuid(),
                         AssetId = s.AssetId is Guid a ? Asset(a) : null,
-                        Continuity = SceneContinuity.Map(
-                            s.Continuity,
-                            Asset,
-                            p => profiles.GetValueOrDefault(p, p)
+                        Continuity = SceneContinuity.Map(s.Continuity, Asset, p =>
+                            profiles.GetValueOrDefault(p, p)
                         ),
                     }
                 )
@@ -213,7 +211,7 @@ public static class ProjectBackup
                         }
                         var manifest = new ProjectArchive(
                             "flowvideo.project",
-                            1,
+                            2,
                             project.Name,
                             saved is null
                                 ? null
@@ -292,7 +290,7 @@ public static class ProjectBackup
                         if (
                             m is null
                             || m.Format != "flowvideo.project"
-                            || m.SchemaVersion != 1
+                            || m.SchemaVersion is not (1 or 2)
                             || string.IsNullOrWhiteSpace(m.Name)
                             || m.Name.Length > 120
                             || m.Assets is null
@@ -417,14 +415,11 @@ public static class ProjectBackup
                                 || !p.Content.Valid()
                             )
                                 throw new InvalidDataException("Hồ sơ không hợp lệ.");
-                            var content = p.Content with
-                            {
-                                ReferenceId = p.Content.ReferenceId is Guid aid
-                                    ? map.TryGetValue(aid, out var mapped)
-                                        ? mapped
-                                        : throw new InvalidDataException("Thiếu ảnh hồ sơ.")
-                                    : null,
-                            };
+                            var content = p.Content.Remap(aid =>
+                                map.TryGetValue(aid, out var mapped)
+                                    ? mapped
+                                    : throw new InvalidDataException("Thiếu ảnh hồ sơ.")
+                            );
                             if (!await CreativeProfiles.ReferenceValid(project.Id, content, db, ct))
                                 throw new InvalidDataException("Ảnh hồ sơ sai loại.");
                             db.CreativeProfiles.Add(

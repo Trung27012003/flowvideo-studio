@@ -375,7 +375,10 @@ public sealed class ProductionWorker(
             if (req.AutoTiming && req.Speech && step.SpeechDuration is double length)
                 next = next with
                 {
-                    Duration = Math.Ceiling(Math.Max(.1, length + req.Padding) * 10) / 10,
+                    Duration = Math.Max(
+                        req.PreserveSceneDuration ? scene.Duration : .1,
+                        Math.Ceiling(Math.Max(.1, length + req.Padding) * 10) / 10
+                    ),
                 };
             scenes.Add(next);
         }

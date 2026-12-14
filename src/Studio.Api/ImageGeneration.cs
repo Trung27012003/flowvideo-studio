@@ -11,6 +11,7 @@ public class ImageGeneration
     public int DocumentVersion { get; set; }
     public string Prompt { get; set; } = "";
     public string Fingerprint { get; set; } = "";
+    public string ReferenceIdsJson { get; set; } = "[]";
     public string Model { get; set; } = "";
     public string Size { get; set; } = "";
     public string Quality { get; set; } = "low";
@@ -156,14 +157,24 @@ public static class ImageFeatures
                                 error = "Nhập prompt hình ảnh từ 1–4.000 ký tự cho cảnh rồi lưu.",
                             }
                         );
-                    var model = config["OPENAI_IMAGE_MODEL"] ?? "gpt-image-1";
+                    var references = CharacterReferences.From(scene);
+                    try
+                    {
+                        await CharacterReferences.Load(id, references, db, store, ct);
+                    }
+                    catch (ProductionError e)
+                    {
+                        return Results.BadRequest(new { error = e.Message });
+                    }
+                    var model = config["OPENAI_IMAGE_MODEL"] ?? "gpt-image-1.5";
                     var size = doc.Ratio == "16:9" ? "1536x1024" : "1024x1536";
                     var fingerprint = GenerationKeys.Image(
                         req.SceneId,
                         SceneDirection.VisualPrompt(scene),
                         model,
                         size,
-                        "low"
+                        "low",
+                        references
                     );
                     var cached = await db
                         .ImageGenerations.AsNoTracking()
@@ -222,6 +233,7 @@ public static class ImageFeatures
                         DocumentVersion = req.Version,
                         Prompt = SceneDirection.VisualPrompt(scene),
                         Fingerprint = fingerprint,
+                        ReferenceIdsJson = CharacterReferences.Key(references),
                         Model = model,
                         Size = size,
                     };
@@ -254,6 +266,7 @@ public static class ImageFeatures
         {
             row.Id,
             row.Prompt,
+            referenceIds = CharacterReferences.Parse(row.ReferenceIdsJson),
             row.SceneId,
             row.DocumentVersion,
             row.Status,

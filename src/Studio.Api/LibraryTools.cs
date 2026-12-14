@@ -307,7 +307,7 @@ public static class LibraryTools
                 bool GraphicsUse(StoryDocument d) =>
                     d.Branding?.Logo?.AssetId == assetId
                     || (d.Scenes ?? []).Any(s =>
-                        s.Continuity?.Items().Any(p => p.Content.ReferenceId == assetId) == true
+                        s.Continuity?.Items().Any(p => p.Content.Images().Contains(assetId)) == true
                     );
                 var snapshots = await db
                     .SavedWorkspaceItems.AsNoTracking()

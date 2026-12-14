@@ -44,7 +44,7 @@ Chế độ offline không tạo giọng nói; narration vẫn có thể thành 
 
 ## Dùng AI
 
-Đặt `OPENAI_API_KEY` ở backend để tạo ảnh/giọng, `GEMINI_API_KEY` để tạo video. Không nhập key trong chat hoặc Angular. Cấu hình model dùng chung với các tính năng riêng lẻ. Quy trình video hiện là text-to-video, không tự lấy ảnh đã gắn làm reference; cảnh đã có tư liệu được giữ nguyên.
+Đặt `OPENAI_API_KEY` ở backend để tạo ảnh/giọng, `GEMINI_API_KEY` để tạo video. Không nhập key trong chat hoặc Angular. Cấu hình model dùng chung với các tính năng riêng lẻ. Từ v0.17, bộ ảnh nhân vật trong snapshot cảnh được tự gửi làm reference khi tạo ảnh/video; cảnh đã có tư liệu vẫn giữ nguyên. Workflow một prompt riêng ở [Character Video](CHARACTER-VIDEO.md).
 
 Chọn nguồn **Mỗi đoạn kịch bản thành một cảnh mới** để bỏ qua danh sách cảnh hiện tại trong bản chụp. Kịch bản cần 1–10 đoạn cách bằng dòng trống, mỗi đoạn tối đa 2.000 ký tự. Nội dung đoạn dùng làm narration và prompt, duration ban đầu 5 giây; đây là chia đoạn xác định, không phải AI viết đạo diễn/phân cảnh. Viết kịch bản từ ý tưởng vẫn là tính năng AI riêng ở tab Kịch bản.
 

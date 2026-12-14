@@ -1,3 +1,4 @@
+import { CharacterVideo } from './character-video';
 import { GraphicsOptions, defaultBranding, defaultTransitions } from './graphics-options';
 import { CreativeWorkspace, Continuity } from './creative-workspace';
 import { StoryArchitect, StoryPlanView, StoryPlanOptions, StoryPlanEdit } from './story-architect';
@@ -54,6 +55,7 @@ interface Job {
     FormsModule,
     GraphicsOptions,
     CreativeWorkspace,
+    CharacterVideo,
     StoryboardEditor,
     RenderOptions,
     CaptionOptions,
@@ -187,6 +189,22 @@ export class App implements OnInit, OnDestroy {
   mergeGap = 0.2;
   boardFit = signal('contain');
   boardFade = signal(0);
+  @ViewChild(CreativeWorkspace) creativeWorkspace?: CreativeWorkspace;
+  openCharacterProfiles() {
+    this.creativeWorkspace?.openProfiles();
+  }
+  addCharacterAssets(event: { projectId: string; assets: Asset[] }) {
+    if (event.projectId === this.projectId())
+      this.assets.update((assets) => [
+        ...assets,
+        ...event.assets.filter((a) => !assets.some((x) => x.id === a.id)),
+      ]);
+  }
+  previewCharacterVideo(id: string) {
+    this.tab.set('studio');
+    this.preview.set('/api/jobs/' + id + '/download');
+    void this.refreshJobs();
+  }
   @ViewChild(StoryboardEditor) storyboardEditor?: StoryboardEditor;
   branding = signal(defaultBranding());
   transitions = signal(defaultTransitions());

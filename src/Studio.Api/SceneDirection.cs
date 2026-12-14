@@ -41,5 +41,6 @@ public record SceneDirection(
                 ? $"\nShot: {scene.Direction.Shot}; camera: {scene.Direction.Camera}; lighting: {scene.Direction.Lighting}; location: {scene.Direction.Location}; characters: {scene.Direction.Characters}."
                 : ""
         )
-        + (scene.Continuity is null ? "" : "\n" + scene.Continuity.Prompt());
+        + (scene.Continuity is null ? "" : "\n" + scene.Continuity.Prompt())
+        + CharacterReferences.Binding(scene);
 }

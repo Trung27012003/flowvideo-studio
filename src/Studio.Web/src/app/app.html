@@ -777,6 +777,14 @@
       }
       @if (tab() === 'script') {
         @if (projectId()) {
+          <app-character-video
+            [projectId]="projectId()"
+            [enabled]="aiEnabled() && videoEnabled()"
+            (manageProfiles)="openCharacterProfiles()"
+            (openVideo)="previewCharacterVideo($event)"
+          />
+        }
+        @if (projectId()) {
           <app-story-architect
             [rows]="storyPlans()"
             [projectId]="projectId()"
@@ -1396,6 +1404,7 @@
         </section>
       }
       <app-creative-workspace
+        (assetsAdded)="addCharacterAssets($event)"
         [projectId]="projectId()"
         [assets]="assets()"
         [scenes]="scenes()"

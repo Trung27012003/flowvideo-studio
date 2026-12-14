@@ -33,13 +33,17 @@ Tạo dự án → nhập media → chọn cảnh theo thứ tự → chỉnh đ
 
 Bấm **Lưu kịch bản** để giữ nội dung theo dự án. Có thể chia các đoạn thành cảnh, chọn tư liệu và dựng bằng storyboard; Ảnh có thể tạo riêng bằng nút AI cho từng cảnh hoặc tạo theo batch trong quy trình một nút.
 
+## Video từ prompt và ảnh nhân vật v0.17
+
+Trong **Viết kịch bản**, dùng **Một prompt → video với nhân vật của bạn**: tải 1–3 ảnh/người, chọn tối đa 2 nhân vật, nhập câu chuyện và chạy phân cảnh → video theo ảnh → lời dẫn/phụ đề → MP4. Có dự toán, duyệt kịch bản tùy chọn, snapshot, phân vai từng cảnh, hủy và chống gửi trùng. Ảnh được gửi thật trong API; chưa bảo đảm nhận diện 100% hoặc tự kiểm tra mặt. Cần OpenAI + Gemini, có thể phát sinh phí. [Hướng dẫn, giới hạn và mức test](docs/CHARACTER-VIDEO.md).
+
 ## Giao diện dễ sử dụng v0.16
 
 Nền trắng, chữ rõ, menu bằng tiếng Việt và luồng **Chọn nội dung → Chỉnh video → Tạo và tải xuống**. Nút **Tạo video ngay** luôn dễ thấy; nhạc/phụ đề/hiệu ứng thu gọn, không cần chỉnh để bắt đầu. Trên điện thoại vẫn có nhãn menu và vùng bấm lớn. [Hướng dẫn và ảnh giao diện](docs/WHITE-WORKSPACE.md).
 
 ## Creative Studio v0.15
 
-**Hồ sơ nhân vật/bối cảnh → gắn bản chụp vào cảnh; chữ/logo/CTA và 8 kiểu chuyển cảnh; backup ZIP kèm media; ngân sách AI theo đơn giá tự nhập.** Có kiểm tra version, scope, SHA-256, rollback khôi phục và giữ dự toán nguyên batch trước khi gọi AI. Cấu hình đồ họa lưu cùng storyboard và đi qua workflow. Ngân sách là dự toán, chưa lấy hóa đơn provider; hồ sơ chưa tự gửi ảnh/khóa khuôn mặt; backup tạo dự án mới và không chạy lại AI. [Cách dùng, API, giới hạn](docs/CREATIVE-STUDIO.md).
+**Hồ sơ nhân vật/bối cảnh → gắn bản chụp vào cảnh; chữ/logo/CTA và 8 kiểu chuyển cảnh; backup ZIP kèm media; ngân sách AI theo đơn giá tự nhập.** Có kiểm tra version, scope, SHA-256, rollback khôi phục và giữ dự toán nguyên batch trước khi gọi AI. Cấu hình đồ họa lưu cùng storyboard và đi qua workflow. Ngân sách là dự toán, chưa lấy hóa đơn provider; v0.17 đã tự gửi ảnh nhân vật, chưa khóa khuôn mặt; backup tạo dự án mới và không chạy lại AI. [Cách dùng, API, giới hạn](docs/CREATIVE-STUDIO.md).
 
 ## Phân cảnh có cấu trúc và QA v0.14
 
@@ -102,7 +106,7 @@ Tất cả chức năng của đợt này dùng được không cần API key. J
 
 Trong Storyboard, nhập prompt cho cảnh → **Tạo ảnh AI cho cảnh**. Ứng dụng lưu storyboard và xếp hàng; ảnh thành công xuất hiện trong thư viện và danh sách ảnh AI. Bấm **Dùng ảnh cho cảnh**, rồi lưu hoặc dựng storyboard.
 
-Cần `OPENAI_API_KEY` và quyền dùng `OPENAI_IMAGE_MODEL` (mặc định `gpt-image-1`). Mặc định tạo một PNG, quality low, kích thước dọc/ngang gần nhất do model hỗ trợ. Yêu cầu có thể tính phí. Giới hạn mặc định 10 yêu cầu đã nhận trong 24 giờ cho toàn ứng dụng; `IMAGE_DAILY_LIMIT` đặt trong khoảng 1–100. Đây là giới hạn số lượt, không phải ngân sách tiền.
+Cần `OPENAI_API_KEY` và quyền dùng `OPENAI_IMAGE_MODEL` (mặc định `gpt-image-1.5`). Mặc định tạo một PNG, quality low, kích thước dọc/ngang gần nhất do model hỗ trợ. Yêu cầu có thể tính phí. Giới hạn mặc định 10 yêu cầu đã nhận trong 24 giờ cho toàn ứng dụng; `IMAGE_DAILY_LIMIT` đặt trong khoảng 1–100. Đây là giới hạn số lượt, không phải ngân sách tiền.
 
 Mã yêu cầu được ghi trước khi gọi dịch vụ; không tự retry. Prompt/model/kích thước giống một kết quả thành công của cùng cảnh sẽ dùng lại ảnh. Timeout/mất kết nối hoặc restart khi đang chạy được đánh dấu Unknown; dịch vụ có thể đã tính phí. Xem [hướng dẫn ảnh AI](docs/IMAGES.md).
 
