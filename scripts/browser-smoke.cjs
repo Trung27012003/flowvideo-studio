@@ -10,6 +10,21 @@ const { chromium } = require(
   path.join(root, "src/Studio.Web/node_modules/playwright"),
 );
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+async function saveStoryboard(page) {
+  // A previous success notice can still be visible when a new save starts.
+  const [response] = await Promise.all([
+    page.waitForResponse((r) =>
+      r.request().method() === "PUT" &&
+      /\/api\/projects\/[^/]+\/document$/.test(new URL(r.url()).pathname),
+    ),
+    page.getByRole("button", { name: "Lưu storyboard", exact: true }).click(),
+  ]);
+  assert.equal(response.status(), 200, await response.text());
+  await response.finished();
+  await page.getByRole("status")
+    .filter({ hasText: "Đã lưu kịch bản và storyboard" }).waitFor();
+}
+
 async function waitForJobs(page, project, predicate) {
   const deadline = Date.now() + 120000;
   let last = [];
@@ -412,13 +427,7 @@ async function waitForJobs(page, project, predicate) {
           .inputValue()
       ).includes("bản sao"),
     );
-    await page
-      .getByRole("button", { name: "Lưu storyboard", exact: true })
-      .click();
-    await page
-      .getByRole("status")
-      .filter({ hasText: "Đã lưu kịch bản và storyboard" })
-      .waitFor();
+    await saveStoryboard(page);
     const duplicateProject = await page
       .getByRole("combobox", { name: "Chọn dự án", exact: true })
       .inputValue();
@@ -471,13 +480,7 @@ async function waitForJobs(page, project, predicate) {
       .getByRole("button", { name: "Đưa cảnh storyboard xuống" })
       .nth(0)
       .click();
-    await page
-      .getByRole("button", { name: "Lưu storyboard", exact: true })
-      .click();
-    await page
-      .getByRole("status")
-      .filter({ hasText: "Đã lưu kịch bản và storyboard" })
-      .waitFor();
+    await saveStoryboard(page);
     await page.reload();
     await page.getByRole("button", { name: /Sắp xếp cảnh/ }).click();
     await page.getByRole("textbox", { name: "Lời của cảnh" }).nth(0).waitFor();
@@ -1810,13 +1813,7 @@ async function waitForJobs(page, project, predicate) {
     await board
       .getByRole("button", { name: "Thay tư liệu trên mọi cảnh", exact: true })
       .click();
-    await board
-      .getByRole("button", { name: "Lưu storyboard", exact: true })
-      .click();
-    await page
-      .getByRole("status")
-      .filter({ hasText: "Đã lưu kịch bản và storyboard" })
-      .waitFor();
+    await saveStoryboard(page);
     const imageBindings = await (
       await page.request.get(
         "http://127.0.0.1:5099/api/projects/" + clonedProject + "/document",
@@ -1846,13 +1843,7 @@ async function waitForJobs(page, project, predicate) {
     await board
       .getByRole("button", { name: "Thay tư liệu trên mọi cảnh", exact: true })
       .click();
-    await board
-      .getByRole("button", { name: "Lưu storyboard", exact: true })
-      .click();
-    await page
-      .getByRole("status")
-      .filter({ hasText: "Đã lưu kịch bản và storyboard" })
-      .waitFor();
+    await saveStoryboard(page);
     const rebound = await (
       await page.request.get(
         "http://127.0.0.1:5099/api/projects/" + clonedProject + "/document",
@@ -2197,13 +2188,7 @@ async function waitForJobs(page, project, predicate) {
     await videoPanel
       .getByRole("button", { name: "Dùng video cho cảnh", exact: true })
       .click();
-    await board
-      .getByRole("button", { name: "Lưu storyboard", exact: true })
-      .click();
-    await page
-      .getByRole("status")
-      .filter({ hasText: "Đã lưu kịch bản và storyboard" })
-      .waitFor();
+    await saveStoryboard(page);
     const videoDocument = await (
       await page.request.get(
         "http://127.0.0.1:5099/api/projects/" + clonedProject + "/document",
